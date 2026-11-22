@@ -12,7 +12,7 @@ or VOC reaches the configured threshold (`0` falls back to `co2_t3` /
 `tg_cooldown` minutes (default 60), and one recovery message is sent once
 readings drop below threshold hysteresis (50 ppm CO2 / 15 VOC index). When
 `tg_cmd` is enabled (off by default to save RAM and power), the monitor
-short-polls `getUpdates` (every 10 s on USB, 30 s on battery, paused during
+short-polls `getUpdates` (every 15 s on USB, 30 s on battery, paused during
 OTA) and replies with the current air quality readings whenever `/status` (or
 `/status@<bot>`) is received from `tg_chat_id`. Use `POST /api/telegram/test`
 (admin) to verify delivery; it returns `200 {"ok":true}`, `400` if

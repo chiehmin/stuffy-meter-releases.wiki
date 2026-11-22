@@ -33,7 +33,7 @@ Steps marked *Battery edition* are for that edition only.
   radio.
 - A phone or computer with a browser, on the same Wi-Fi.
 - For the dashboards: a Synology NAS with DSM 7.2 or newer, and a Mac with
-  the release bundle (`stuffy_meter_fw1.10.0_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz`).
+  the release bundle (`stuffy_meter_fw1.10.1_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz`).
 
 ## Power it on
 
@@ -226,8 +226,8 @@ the release bundle. Unpack the bundle and clone its git bundle, here for
 the release this guide came with:
 
 ```sh
-tar -xzf stuffy_meter_fw1.10.0_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz
-git clone stuffy_meter_fw1.10.0_hw3.2.3_hw4.1.4_mon1.3.1/stuffy-meter.git.bundle ~/stuffy-meter
+tar -xzf stuffy_meter_fw1.10.1_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz
+git clone stuffy_meter_fw1.10.1_hw3.2.3_hw4.1.4_mon1.3.1/stuffy-meter.git.bundle ~/stuffy-meter
 cd ~/stuffy-meter
 ```
 
@@ -375,14 +375,14 @@ A board straight from the factory needs the firmware once, over USB-C:
   Battery edition, the revision printed on the PCB. The software guide walks
   through it (*Getting started*).
 - **Without it:** write the factory image of your board at address 0 with
-  esptool: `firmware-dist/hw3.2/smart_aq-1.10.0-factory.bin` for the USB
-  edition, `firmware-dist/hw4.1/smart_aq_hw4-1.10.0-factory.bin` for the
+  esptool: `firmware-dist/hw3.2/smart_aq-1.10.1-factory.bin` for the USB
+  edition, `firmware-dist/hw4.1/smart_aq_hw4-1.10.1-factory.bin` for the
   Battery edition. For example, in the unpacked bundle folder:
 
   ```sh
   python3 -m venv ~/esptool-env && ~/esptool-env/bin/pip install "esptool<5"
   ~/esptool-env/bin/python -m esptool --chip esp32c3 \
-      write_flash 0x0 firmware-dist/hw4.1/smart_aq_hw4-1.10.0-factory.bin
+      write_flash 0x0 firmware-dist/hw4.1/smart_aq_hw4-1.10.1-factory.bin
   ```
 
   Browser flashers that take a merged image at offset 0 (ESP Web Tools,
