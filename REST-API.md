@@ -63,9 +63,9 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' -d '{"ppm": 420}
 curl -s -u admin:<password> -H 'Content-Type: application/json' \
      -d '{"install": false}' "$HOST/api/ota/check"
 
-# Upload a board image directly (board 3.2: smart_aq, board 4.1: smart_aq_hw4)
+# Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw1.10.1_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw1.10.2_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -120,6 +120,8 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | GET | `/api/config` | admin | aq_web | all settings (secrets masked) |
 | GET | `/api/config/schema` | public | aq_web | settings schema (type, range, default, help, group) |
 | POST | `/api/config` | admin | aq_web | partial update `{"bl_bright": 40}` |
+| PUT | `/api/device-name-glyph` | admin | aq_web | raw `AQG1` alpha bitmap (`application/octet-stream`, <= 972 bytes) for displaying `device_name` on the TFT status bar |
+| DELETE | `/api/device-name-glyph` | admin | aq_web | clear any stored `device_name` glyph bitmap |
 | GET | `/api/wifi/scan` | setup | aq_web | `{"networks":[{"ssid","rssi","channel","secure"}]}`, strongest first; `501` without Wi-Fi (QEMU) |
 | POST | `/api/wifi` | setup | aq_web | `{"ssid","password"}` - store and connect; optional `"admin_pass"` (see above) |
 | POST | `/api/portal` | admin | aq_web | `{"enable": true}` - open/close the setup portal; `501` without Wi-Fi |
@@ -326,12 +328,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "smart_aq", "version": "1.10.1", "url": "hw3.2/smart_aq-1.10.1.bin",
+{"project": "smart_aq", "version": "1.10.2", "url": "hw3.2/smart_aq-1.10.2.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "smart_aq", "version": "1.10.1", "url": "hw3.2/smart_aq-1.10.1.bin",
+   {"board": "3.2", "project": "smart_aq", "version": "1.10.2", "url": "hw3.2/smart_aq-1.10.2.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.10.1", "url": "hw4.1/smart_aq_hw4-1.10.1.bin",
+   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.10.2", "url": "hw4.1/smart_aq_hw4-1.10.2.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 

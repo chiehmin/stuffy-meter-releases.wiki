@@ -1,40 +1,27 @@
-# Stuffy Meter Wiki
+# Stuffy Meter
 
-Documentation and integration guide for **Stuffy Meter** (firmware **v1.10.1**), an ESP32-C3 air-quality monitor measuring **CO₂, temperature, relative humidity, dew point, absolute humidity, and VOC index** (Sensirion SCD41 + SGP40), available in two hardware editions:
+Welcome to the **Stuffy Meter** user guide (firmware **v1.10.2**).
+歡迎來到 **Stuffy Meter** 空氣品質監測器使用說明（韌體 **v1.10.2**）。
 
-| Edition | Board rev | Power | Firmware image |
-| --- | --- | --- | --- |
-| **USB edition** | `3.2` | USB-C | `stuffy_meter_fw1.10.1_board3.2.bin` |
-| **Battery edition** | `4.1` | USB-C + 18650 Li-ion backup | `stuffy_meter_fw1.10.1_board4.1.bin` |
+Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, relative humidity, dew point, absolute humidity, and VOC index**, managed completely through its built-in web dashboard — no extra apps or cloud accounts needed.
 
-## Pages
+| Edition / 版本 | Power / 供電 | Board / 主機板 |
+| --- | --- | --- |
+| **USB edition / USB 版** | USB-C | `3.2` |
+| **Battery edition / 電池版** | USB-C + 18650 backup battery (2–3 days on power cut) | `4.1` |
 
-- **[[Quickstart]]** — Power on, Wi-Fi setup, web dashboard, calibration, automatic updates, NAS dashboards, button & LED reference, troubleshooting, and flashing a new board.
-- **[[REST API|REST-API]]** — HTTP JSON endpoints (port 80) for readings, 1 h / 24 h / 7 d history, configuration, calibration, OTA updates, and logs, with `curl` examples.
-- **[[Prometheus Metrics|Prometheus-Metrics]]** — `/metrics` exporter reference, `prometheus.yml` scrape configuration, and PromQL examples.
-- **[[MQTT & Home Assistant|MQTT-and-Home-Assistant]]** — MQTT topics, remote commands, and Home Assistant auto-discovery.
-- **[[Telegram & Serial Console|Telegram-and-Console]]** — Telegram air-quality push alerts, `/status` bot command, and USB-C serial console reference.
+## Getting Started / 快速開始
 
-## Quick Integration Cheat Sheet
+- **[[Quickstart (English)|Quickstart]]** — Power on, Wi-Fi setup on your phone, web dashboard & app install, recommended settings, calibration, Telegram alerts, Wi-Fi updates, button/LED guide, and troubleshooting.
+- **[[快速入門指南 (繁體中文)|Quickstart-zh-Hant]]** — 開機、手機 Wi-Fi 配網、網頁儀表板與加到主畫面、常用設定（裝置名稱／中文顯示／夜間模式）、溫濕度與 CO₂ 校正、Telegram 推播通知、Wi-Fi 韌體升級、按鍵與燈號說明及故障排解。
+- **[[Telegram Alerts (English)|Telegram-Alerts]]** / **[[Telegram 推播設定 (繁體中文)|Telegram-Alerts-zh-Hant]]** — Instant air-quality push notifications and `/status` bot commands.
 
-Replace `stuffymeter-a1b2c3.local` with your monitor's hostname or IP address (shown on the monitor's *Device info* screen).
+## Smart Home & Integrations / 智慧家庭與進階整合
 
-```sh
-# Current readings and device status (public, no auth)
-curl -s http://stuffymeter-a1b2c3.local/api/status | jq .readings
+- **[[MQTT & Home Assistant|MQTT-and-Home-Assistant]]** — Connect to Home Assistant via **Settings > MQTT** (auto-discovery included).
+- **[[REST API|REST-API]]** — Local HTTP JSON API for live readings, 1 h / 24 h / 7 d history, configuration, and automation.
+- **[[Prometheus Metrics|Prometheus-Metrics]]** — Local `/metrics` exporter for Prometheus & Grafana dashboards.
 
-# Last 24 h history at 5-minute resolution, or last 7 days at 30-minute resolution
-curl -s "http://stuffymeter-a1b2c3.local/api/history?minutes=1440&step=5"
-curl -s "http://stuffymeter-a1b2c3.local/api/history?minutes=10080&step=30"
+## Firmware Downloads / 韌體下載
 
-# Prometheus metrics scrape endpoint (public, no auth)
-curl -s http://stuffymeter-a1b2c3.local/metrics
-
-# Update a setting (admin Basic auth + JSON content type required)
-curl -u admin:<password> -H 'Content-Type: application/json' \
-     -d '{"bl_bright": 40}' http://stuffymeter-a1b2c3.local/api/config
-```
-
-## Releases & Downloads
-
-Pre-built firmware binaries, factory images, 3D-printable enclosure STLs, and the printable Quickstart PDF are published in [chiehmin/stuffy-meter-releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).
+Most monitors update automatically over Wi-Fi. Release notes, update images (`.bin`), and 3D-printable case files (`.stl`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).

@@ -1,32 +1,11 @@
 # MQTT & Home Assistant
 
-## Quick MQTT Examples
+## Setup via Web Dashboard
 
-Configure your broker via the dashboard (**Settings > MQTT**) or `POST /api/config`:
-
-```sh
-curl -u admin:<password> -H 'Content-Type: application/json' \
-     -d '{"mqtt_uri": "mqtt://192.168.1.10:1883", "mqtt_user": "stuffymeter", "mqtt_pass": "secret"}' \
-     http://stuffymeter-a1b2c3.local/api/config
-```
-
-### Subscribe to readings and health
-
-```sh
-mosquitto_sub -h 192.168.1.10 -u stuffymeter -P secret -t 'smartaq/a1b2c3/#' -v
-```
-
-### Send remote commands
-
-```sh
-# Flash the LED & screen (no auth needed)
-mosquitto_pub -h 192.168.1.10 -u stuffymeter -P secret \
-  -t 'smartaq/a1b2c3/cmd' -m '{"cmd": "identify", "seconds": 10}'
-
-# Change a setting (include "auth" when admin_pass is set)
-mosquitto_pub -h 192.168.1.10 -u stuffymeter -P secret \
-  -t 'smartaq/a1b2c3/cmd' -m '{"cmd": "set", "id": "1", "auth": "<admin_pass>", "values": {"bl_bright": 30}}'
-```
+1. Open your monitor's web dashboard and go to **Settings > MQTT**.
+2. Enter your **MQTT broker URL** (e.g. `mqtt://192.168.1.10:1883`), **MQTT username**, and **MQTT password**.
+3. Keep **Home Assistant discovery** turned on (default) and click **Save** — settings apply immediately without rebooting.
+4. Your Stuffy Meter appears automatically in Home Assistant under **Settings > Devices & services > MQTT** with all sensors plus **Identify** and **Reboot** buttons.
 
 ## MQTT
 

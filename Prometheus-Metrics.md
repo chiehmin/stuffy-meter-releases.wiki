@@ -91,6 +91,6 @@ unchanged. Sample lines are omitted while a value is invalid.
 | `smartaq_power_losses_total` | counter | boards 4.x only: USB -> battery switches since boot |
 
 A board 4.x does not restart when USB goes away, so the two counters keep
-counting across a power cut even when the NAS and the router are down meanwhile:
+counting across a power cut even when the monitoring host and the router are down meanwhile:
 `increase()` over the gap in the scrapes still shows the time on battery and
 the number of cuts.
