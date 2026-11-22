@@ -1,11 +1,11 @@
 # Stuffy Meter Wiki
 
-Documentation and integration guide for **Stuffy Meter** (firmware **v1.9.0**), an ESP32-C3 air-quality monitor measuring **CO₂, temperature, relative humidity, dew point, absolute humidity, and VOC index** (Sensirion SCD41 + SGP40), available in two hardware editions:
+Documentation and integration guide for **Stuffy Meter** (firmware **v1.9.1**), an ESP32-C3 air-quality monitor measuring **CO₂, temperature, relative humidity, dew point, absolute humidity, and VOC index** (Sensirion SCD41 + SGP40), available in two hardware editions:
 
 | Edition | Board rev | Power | Firmware image |
 | --- | --- | --- | --- |
-| **USB edition** | `3.2` | USB-C | `stuffy_meter_fw1.9.0_board3.2.bin` |
-| **Battery edition** | `4.1` | USB-C + 18650 Li-ion backup | `stuffy_meter_fw1.9.0_board4.1.bin` |
+| **USB edition** | `3.2` | USB-C | `stuffy_meter_fw1.9.1_board3.2.bin` |
+| **Battery edition** | `4.1` | USB-C + 18650 Li-ion backup | `stuffy_meter_fw1.9.1_board4.1.bin` |
 
 ## Pages
 

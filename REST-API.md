@@ -65,7 +65,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: smart_aq, board 4.1: smart_aq_hw4)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw1.9.0_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw1.9.1_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -325,12 +325,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "smart_aq", "version": "1.9.0", "url": "hw3.2/smart_aq-1.9.0.bin",
+{"project": "smart_aq", "version": "1.9.1", "url": "hw3.2/smart_aq-1.9.1.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "smart_aq", "version": "1.9.0", "url": "hw3.2/smart_aq-1.9.0.bin",
+   {"board": "3.2", "project": "smart_aq", "version": "1.9.1", "url": "hw3.2/smart_aq-1.9.1.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.9.0", "url": "hw4.1/smart_aq_hw4-1.9.0.bin",
+   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.9.1", "url": "hw4.1/smart_aq_hw4-1.9.1.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
