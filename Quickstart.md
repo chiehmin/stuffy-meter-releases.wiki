@@ -33,7 +33,7 @@ Steps marked *Battery edition* are for that edition only.
   radio.
 - A phone or computer with a browser, on the same Wi-Fi.
 - For the dashboards: a Synology NAS with DSM 7.2 or newer, and a Mac with
-  the release bundle (`stuffy_meter_fw1.9.1_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz`).
+  the release bundle (`stuffy_meter_fw1.10.0_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz`).
 
 ## Power it on
 
@@ -147,6 +147,8 @@ is central Europe. The clock itself comes from the internet.
 | `co2_t1`, `co2_t2`, `co2_t3` | 800, 1200, 1600 ppm | where the level turns moderate, poor and bad |
 | `alert` | on | blink the LED and show a red banner when the air is bad |
 | `led_mode` | 1 | status LED: 0 off, 1 status and alerts, 2 alerts only |
+| `device_name` | empty (uses hostname) | friendly room name (e.g. `Living Room`; supports UTF-8) shown in the dashboard title, Telegram alerts and Home Assistant |
+| `lang` | `en` | language for the on-device screen, Telegram alerts and dashboard default (`en` or `zh-Hant`) |
 | `hostname` | `stuffymeter-<id>` | the monitor's name on the network; takes effect after a restart |
 | `mqtt_uri` | empty (off) | an MQTT broker for Home Assistant, which then finds the sensors by itself; see *Home Assistant (optional)* |
 | `bat_bright`, `bat_screen_off` | 30 %, off | Battery edition, on battery: screen brightness, or the screen off until a button press |
@@ -224,8 +226,8 @@ the release bundle. Unpack the bundle and clone its git bundle, here for
 the release this guide came with:
 
 ```sh
-tar -xzf stuffy_meter_fw1.9.1_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz
-git clone stuffy_meter_fw1.9.1_hw3.2.3_hw4.1.4_mon1.3.1/stuffy-meter.git.bundle ~/stuffy-meter
+tar -xzf stuffy_meter_fw1.10.0_hw3.2.3_hw4.1.4_mon1.3.1.tar.gz
+git clone stuffy_meter_fw1.10.0_hw3.2.3_hw4.1.4_mon1.3.1/stuffy-meter.git.bundle ~/stuffy-meter
 cd ~/stuffy-meter
 ```
 
@@ -373,14 +375,14 @@ A board straight from the factory needs the firmware once, over USB-C:
   Battery edition, the revision printed on the PCB. The software guide walks
   through it (*Getting started*).
 - **Without it:** write the factory image of your board at address 0 with
-  esptool: `firmware-dist/hw3.2/smart_aq-1.9.1-factory.bin` for the USB
-  edition, `firmware-dist/hw4.1/smart_aq_hw4-1.9.1-factory.bin` for the
+  esptool: `firmware-dist/hw3.2/smart_aq-1.10.0-factory.bin` for the USB
+  edition, `firmware-dist/hw4.1/smart_aq_hw4-1.10.0-factory.bin` for the
   Battery edition. For example, in the unpacked bundle folder:
 
   ```sh
   python3 -m venv ~/esptool-env && ~/esptool-env/bin/pip install "esptool<5"
   ~/esptool-env/bin/python -m esptool --chip esp32c3 \
-      write_flash 0x0 firmware-dist/hw4.1/smart_aq_hw4-1.9.1-factory.bin
+      write_flash 0x0 firmware-dist/hw4.1/smart_aq_hw4-1.10.0-factory.bin
   ```
 
   Browser flashers that take a merged image at offset 0 (ESP Web Tools,

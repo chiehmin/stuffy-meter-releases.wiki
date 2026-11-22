@@ -65,7 +65,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: smart_aq, board 4.1: smart_aq_hw4)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw1.9.1_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw1.10.0_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -192,7 +192,8 @@ such as `/favicon.ico`).
 
 ```json
 {
-  "device":   {"id": "a1b2c3", "hostname": "stuffymeter-a1b2c3", "model": "Stuffy Meter",
+  "device":   {"id": "a1b2c3", "name": "Living Room", "hostname": "stuffymeter-a1b2c3", "lang": "en",
+               "model": "Stuffy Meter",
                "manufacturer": "cmwang.dev", "hw_rev": "3.2", "board": "3.2", "fw_version": "1.1.0",
                "idf_version": "v5.5.6", "build_time": "Nov  7 2026 10:00:00", "elf_sha256": "...",
                "uptime_s": 3600, "boot_count": 12, "reset_reason": "power_on", "last_reboot": "ota",
@@ -325,12 +326,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "smart_aq", "version": "1.9.1", "url": "hw3.2/smart_aq-1.9.1.bin",
+{"project": "smart_aq", "version": "1.10.0", "url": "hw3.2/smart_aq-1.10.0.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "smart_aq", "version": "1.9.1", "url": "hw3.2/smart_aq-1.9.1.bin",
+   {"board": "3.2", "project": "smart_aq", "version": "1.10.0", "url": "hw3.2/smart_aq-1.10.0.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.9.1", "url": "hw4.1/smart_aq_hw4-1.9.1.bin",
+   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.10.0", "url": "hw4.1/smart_aq_hw4-1.10.0.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
