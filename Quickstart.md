@@ -185,10 +185,25 @@ All Wi-Fi credentials, room name, calibration, and settings are preserved across
 
 ---
 
-## 9. Smart home & advanced integrations (optional)
+## 9. Home Assistant & smart home integrations (optional)
 
-- **Home Assistant (MQTT):** open **Settings > MQTT**, enter your MQTT broker address (e.g. `mqtt://192.168.1.10:1883`), username, and password, and click **Save**. With **Home Assistant discovery** enabled (on by default), your monitor appears automatically in Home Assistant with all sensor entities plus **Identify** and **Reboot** buttons. See [[MQTT & Home Assistant|MQTT-and-Home-Assistant]].
-- **REST API & Prometheus:** live JSON readings (`/api/status`), history (`/api/history`), and Prometheus metrics (`/metrics`) are available on port 80. See [[REST API|REST-API]] and [[Prometheus Metrics|Prometheus-Metrics]].
+### Home Assistant — Direct Local Integration (Recommended, no MQTT needed)
+
+The official HACS integration **[ha-stuffy-meter](https://github.com/chiehmin/ha-stuffy-meter)** connects directly to your Stuffy Meter over your local Wi-Fi — **100% local, zero cloud, and no MQTT broker required**:
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chiehmin&repository=ha-stuffy-meter&category=integration)
+
+1. **Install via HACS:** click the **Open HACS Repository** button above (or in Home Assistant open **HACS → `⋮` → Custom repositories**, add `https://github.com/chiehmin/ha-stuffy-meter` with category **Integration**, and search for **Stuffy Meter**), click **Download**, and restart Home Assistant.
+2. **Automatic discovery:** after restarting, go to **Settings → Devices & services**. Any Stuffy Meter on your Wi-Fi appears automatically under **Discovered** — click **Configure** and confirm. *(You can also add it manually by IP or `stuffymeter-xxxxxx.local`.)*
+3. **Ready to use:** all sensors (CO₂, temperature, humidity, VOC index, dew point, absolute humidity, air quality, Wi-Fi signal, uptime, plus battery & USB power on Battery edition) and the **Identify** button work with no password. Enter your admin password only if you want to use the **Reboot** button. Renaming your monitor (`Device name`) or updating firmware syncs automatically.
+
+### Home Assistant — Built-in MQTT Auto-Discovery (Alternative)
+
+Already running an MQTT broker? Open **Settings → MQTT** on your monitor's web dashboard, enter your MQTT broker address (e.g. `mqtt://192.168.1.10:1883`), username, and password, keep **Home Assistant discovery** turned on, and click **Save**. See [[MQTT & Home Assistant|MQTT-and-Home-Assistant]].
+
+### REST API & Prometheus
+
+Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus metrics (`/metrics`) are available directly on port 80. See [[REST API|REST-API]] and [[Prometheus Metrics|Prometheus-Metrics]].
 
 ---
 

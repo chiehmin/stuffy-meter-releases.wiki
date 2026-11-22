@@ -15,4 +15,5 @@
 ### Links
 
 - [Device Finder / 尋找裝置 (cmwang.dev)](https://cmwang.dev/stuffy-meter)
+- [Home Assistant HACS Integration](https://github.com/chiehmin/ha-stuffy-meter)
 - [Latest Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest)

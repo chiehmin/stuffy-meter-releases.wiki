@@ -22,7 +22,8 @@ Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, rela
 
 ## Smart Home & Integrations / 智慧家庭與進階整合
 
-- **[[MQTT & Home Assistant|MQTT-and-Home-Assistant]]** — Connect to Home Assistant via **Settings > MQTT** (auto-discovery included).
+- **[Home Assistant Integration (HACS)](https://github.com/chiehmin/ha-stuffy-meter)** — Easiest way to add Stuffy Meter to Home Assistant: 100% local, automatic mDNS discovery, **no MQTT broker required** (免 MQTT、自動探索，見 [[Quickstart|Quickstart#9-home-assistant--smart-home-integrations-optional]] / [[快速入門|Quickstart-zh-Hant#9-整合至-home-assistant-與智慧家庭選用]]).
+- **[[MQTT & Home Assistant|MQTT-and-Home-Assistant]]** — Connect via an existing MQTT broker (**Settings > MQTT**, auto-discovery included).
 - **[[REST API|REST-API]]** — Local HTTP JSON API for live readings, 1 h / 24 h / 7 d history, configuration, and automation.
 - **[[Prometheus Metrics|Prometheus-Metrics]]** — Local `/metrics` exporter for Prometheus & Grafana dashboards.
 

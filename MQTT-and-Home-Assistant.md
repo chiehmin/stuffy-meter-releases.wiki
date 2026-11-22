@@ -1,6 +1,17 @@
 # MQTT & Home Assistant
 
-## Setup via Web Dashboard
+## Option 1: Home Assistant Integration via HACS (Recommended — No MQTT Needed)
+
+If you do not already run an MQTT broker, install the official **[ha-stuffy-meter](https://github.com/chiehmin/ha-stuffy-meter)** HACS integration for 100% local automatic mDNS discovery and direct polling — zero broker configuration needed:
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chiehmin&repository=ha-stuffy-meter&category=integration)
+
+1. Click the badge above (or add `https://github.com/chiehmin/ha-stuffy-meter` as a custom **Integration** repository in HACS), click **Download**, and restart Home Assistant.
+2. Open **Settings → Devices & services** — your Stuffy Meter appears automatically under **Discovered**. Click **Configure** to finish.
+
+---
+
+## Option 2: Built-in MQTT Auto-Discovery (Web Dashboard)
 
 1. Open your monitor's web dashboard and go to **Settings > MQTT**.
 2. Enter your **MQTT broker URL** (e.g. `mqtt://192.168.1.10:1883`), **MQTT username**, and **MQTT password**.

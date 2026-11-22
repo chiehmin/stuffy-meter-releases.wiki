@@ -185,10 +185,25 @@ Stuffy Meter 透過 Wi-Fi 即可完成韌體更新，不需要連接電腦或 US
 
 ---
 
-## 9. 智慧家庭與進階整合（選用）
+## 9. 整合至 Home Assistant 與智慧家庭（選用）
 
-- **Home Assistant（MQTT）：**在網頁 **設定 → MQTT** 填入您的 MQTT Broker 位址（例如 `mqtt://192.168.1.10:1883`）、帳號與密碼並儲存。開啟 **Home Assistant 自動探索**（預設開啟）後，監測器會自動出現在 Home Assistant 中，包含所有空氣感測實體以及 **辨識（閃燈）**、**重新開機** 按鈕。詳見 [[MQTT & Home Assistant|MQTT-and-Home-Assistant]]。
-- **REST API 與 Prometheus：**裝置於 Port 80 提供 JSON 即時狀態（`/api/status`）、歷史紀錄（`/api/history`）與 Prometheus 指標（`/metrics`）。詳見 [[REST API|REST-API]] 與 [[Prometheus Metrics|Prometheus-Metrics]]。
+### Home Assistant — 官方 HACS 整合（推薦，免架設 MQTT 伺服器）
+
+透過 **[ha-stuffy-meter](https://github.com/chiehmin/ha-stuffy-meter)** 整合元件，Home Assistant 可直接透過區域網路連線至 Stuffy Meter——**100% 本地運作、無需雲端、也不需要另外架設 MQTT Broker**：
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chiehmin&repository=ha-stuffy-meter&category=integration)
+
+1. **透過 HACS 安裝：**點擊上方 **Open HACS Repository** 按鈕（或在 Home Assistant 開啟 **HACS → 右上角 `⋮` → 自訂儲存庫**，加入 `https://github.com/chiehmin/ha-stuffy-meter`，類型選 **整合（Integration）** 後搜尋 **Stuffy Meter**），點擊 **下載** 並重新啟動 Home Assistant。
+2. **自動探索新增：**重啟後開啟 **設定 → 裝置與服務**，同區網內的 Stuffy Meter 會自動出現在「已探索」清單中，點擊 **設定** 確認即可完成。*（亦可手動選擇「新增整合」輸入 IP 或 `stuffymeter-xxxxxx.local`。）*
+3. **立即使用：**所有感測器（CO₂、溫度、濕度、VOC 指數、露點、絕對濕度、空氣品質等級、Wi-Fi 訊號、運行時間，電池版另含電量、電壓與充電狀態）及 **辨識（閃燈）** 按鈕皆不需密碼即可使用；僅 **重新開機** 按鈕需要填寫管理員密碼。修改裝置名稱或更新韌體也會自動同步。
+
+### Home Assistant — 內建 MQTT 自動探索（另一種方式）
+
+若家中已有 MQTT Broker，可在監測器網頁 **設定 → MQTT** 填入 Broker 位址（例如 `mqtt://192.168.1.10:1883`）、帳號與密碼，保持 **Home Assistant 自動探索** 開啟並儲存即可。詳見 [[MQTT & Home Assistant|MQTT-and-Home-Assistant]]。
+
+### REST API 與 Prometheus
+
+裝置於 Port 80 提供 JSON 即時狀態（`/api/status`）、歷史紀錄（`/api/history`）與 Prometheus 指標（`/metrics`）。詳見 [[REST API|REST-API]] 與 [[Prometheus Metrics|Prometheus-Metrics]]。
 
 ---
 
