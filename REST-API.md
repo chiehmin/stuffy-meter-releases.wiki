@@ -65,7 +65,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw1.10.2_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.0.0_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -282,7 +282,7 @@ not set; then the newest point ends "now").
           "error": ""},
  "slots": [
    {"label": "ota_0", "running": true, "boot": true, "state": "valid", "version": "1.0.0",
-    "project": "smart_aq", "idf": "v5.5.6", "build": "Nov  7 2026 10:00:00", "elf_sha256": "..."},
+    "project": "stuffymeter", "idf": "v5.5.6", "build": "Nov  7 2026 10:00:00", "elf_sha256": "..."},
    {"label": "ota_1", "running": false, "boot": false, "state": "empty", "version": "",
     "project": "", "idf": "", "build": "", "elf_sha256": ""}]}
 ```
@@ -310,11 +310,11 @@ next reset will start.
 
 ### `POST /api/ota`
 
-Body: the raw application image (`build/smart_aq.bin` on board 3.2,
-`build-4.1/smart_aq_hw4.bin` on board 4.1), `Content-Type:
+Body: the raw application image (`build/stuffymeter.bin` on board 3.2,
+`build-4.1/stuffymeter_hw4.bin` on board 4.1), `Content-Type:
 application/octet-stream`, optional header `X-OTA-SHA256: <64 hex>` of the
 whole body. The image is checked as it streams in (magic, ESP32-C3 chip id,
-project `smart_aq` on 3.2 or `smart_aq_hw4` on 4.1) and written to the
+project `stuffymeter` on 3.2 or `stuffymeter_hw4` on 4.1) and written to the
 inactive slot. Replies:
 
 - `200 {"ok": true, "version": "1.0.1", "rebooting": true}` - the device then
@@ -328,12 +328,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "smart_aq", "version": "1.10.2", "url": "hw3.2/smart_aq-1.10.2.bin",
+{"project": "stuffymeter", "version": "2.0.0", "url": "hw3.2/stuffymeter-2.0.0.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "smart_aq", "version": "1.10.2", "url": "hw3.2/smart_aq-1.10.2.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.0.0", "url": "hw3.2/stuffymeter-2.0.0.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "smart_aq_hw4", "version": "1.10.2", "url": "hw4.1/smart_aq_hw4-1.10.2.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.0.0", "url": "hw4.1/stuffymeter_hw4-2.0.0.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 

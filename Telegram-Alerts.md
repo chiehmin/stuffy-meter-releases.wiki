@@ -16,6 +16,8 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
    - Optionally turn on **Bot /status command** if you want to send `/status` in Telegram anytime to check live readings.
 5. **Save & test:** click **Save**, then click **Send test message**.
 
+![Telegram alert settings](img/user_guide/web-telegram-en.png)
+
 > **Tip:** Set **Language** (`繁體中文` or `English`) and **Device name** (e.g. `Living Room` or `客廳`) under **Settings > System** so every Telegram alert clearly names the room in your preferred language.
 
 ## Telegram push notifications

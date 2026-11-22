@@ -39,12 +39,12 @@ sgp40_voc_index
 scd41_temperature_celsius
 
 # Air quality level (1=good, 2=moderate, 3=poor, 4=bad)
-smartaq_air_quality_level{source="overall"}
+stuffymeter_air_quality_level{source="overall"}
 
 # Battery edition (board 4.1): battery level and power cuts over the last 24 h
-smartaq_battery_percent
-increase(smartaq_power_losses_total[24h])
-increase(smartaq_battery_seconds_total[24h])
+stuffymeter_battery_percent
+increase(stuffymeter_power_losses_total[24h])
+increase(stuffymeter_battery_seconds_total[24h])
 ```
 
 ## Prometheus `/metrics`
@@ -69,26 +69,26 @@ unchanged. Sample lines are omitted while a value is invalid.
 | `sensor_power_cycles_total` | counter | legacy |
 | `display_ok` | gauge | legacy |
 | `backlight_duty_percent` | gauge | legacy |
-| `smartaq_info{id,hostname,version,hw_rev,board,idf}` | gauge | value 1; `board` is `3.2` or `4.1` |
-| `smartaq_dew_point_celsius` | gauge | |
-| `smartaq_absolute_humidity_grams_per_cubic_meter` | gauge | |
-| `smartaq_air_quality_level{source="overall"\|"co2"\|"voc"}` | gauge | 0 unknown, 1 good .. 4 bad |
+| `stuffymeter_info{id,hostname,version,hw_rev,board,idf}` | gauge | value 1; `board` is `3.2` or `4.1` |
+| `stuffymeter_dew_point_celsius` | gauge | |
+| `stuffymeter_absolute_humidity_grams_per_cubic_meter` | gauge | |
+| `stuffymeter_air_quality_level{source="overall"\|"co2"\|"voc"}` | gauge | 0 unknown, 1 good .. 4 bad |
 | `esp32_min_free_heap_bytes` | gauge | |
 | `esp32_largest_free_block_bytes` | gauge | |
-| `smartaq_boot_count` | gauge | |
-| `smartaq_wifi_disconnects_total` | counter | |
-| `smartaq_mqtt_connected` | gauge | |
-| `smartaq_ota_pending_verify` | gauge | |
-| `smartaq_time_synced` | gauge | |
-| `smartaq_voc_warmup_seconds` | gauge | seconds left in the VOC blackout |
-| `smartaq_usb_power` | gauge | boards 4.x only: 0/1, USB present |
-| `smartaq_on_battery` | gauge | boards 4.x only: 0/1, running from the cell |
-| `smartaq_battery_present` | gauge | boards 4.x only: 0/1, cell connected (switch ON) |
-| `smartaq_battery_volts` | gauge | boards 4.x only: cell voltage, 0 without a cell |
-| `smartaq_battery_percent` | gauge | boards 4.x only: 0..100, 0 without a cell |
-| `smartaq_charging` | gauge | boards 4.x only: 0/1, inferred (see `power` above) |
-| `smartaq_battery_seconds_total` | counter | boards 4.x only: seconds on battery since boot |
-| `smartaq_power_losses_total` | counter | boards 4.x only: USB -> battery switches since boot |
+| `stuffymeter_boot_count` | gauge | |
+| `stuffymeter_wifi_disconnects_total` | counter | |
+| `stuffymeter_mqtt_connected` | gauge | |
+| `stuffymeter_ota_pending_verify` | gauge | |
+| `stuffymeter_time_synced` | gauge | |
+| `stuffymeter_voc_warmup_seconds` | gauge | seconds left in the VOC blackout |
+| `stuffymeter_usb_power` | gauge | boards 4.x only: 0/1, USB present |
+| `stuffymeter_on_battery` | gauge | boards 4.x only: 0/1, running from the cell |
+| `stuffymeter_battery_present` | gauge | boards 4.x only: 0/1, cell connected (switch ON) |
+| `stuffymeter_battery_volts` | gauge | boards 4.x only: cell voltage, 0 without a cell |
+| `stuffymeter_battery_percent` | gauge | boards 4.x only: 0..100, 0 without a cell |
+| `stuffymeter_charging` | gauge | boards 4.x only: 0/1, inferred (see `power` above) |
+| `stuffymeter_battery_seconds_total` | counter | boards 4.x only: seconds on battery since boot |
+| `stuffymeter_power_losses_total` | counter | boards 4.x only: USB -> battery switches since boot |
 
 A board 4.x does not restart when USB goes away, so the two counters keep
 counting across a power cut even when the monitoring host and the router are down meanwhile:

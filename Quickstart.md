@@ -4,7 +4,11 @@
 
 Welcome to **Stuffy Meter** — a Wi-Fi air-quality monitor measuring **CO₂**, **temperature**, **relative humidity**, **dew point**, **absolute humidity**, and **VOC index** (volatile organic compounds).
 
+![Stuffy Meter on desk](img/user_guide/device-photo-zh.jpg)
+
 Everything you need to set up and manage your monitor is built directly into its web dashboard — no extra apps, cables, or cloud accounts are required.
+
+> **Tip — Find your monitor automatically:** Once your monitor is on your Wi-Fi, open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** on any phone or computer on the same network to automatically discover your Stuffy Meter(s) and jump straight to their dashboard.
 
 | | USB edition | Battery edition |
 | --- | --- | --- |
@@ -31,6 +35,8 @@ Plug the monitor into USB-C power. The start-up screen shows the firmware versio
 - **First time (or after a reset):** the screen shows the **Wi-Fi setup** page with a QR code and its setup Wi-Fi name (`StuffyMeter-xxxxxx`), and the LED blinks slowly.
 - **Already configured:** the screen shows your live readings.
 
+![Wi-Fi setup QR code screen on Stuffy Meter](img/user_guide/tft-setup-en.png)
+
 > **Warm-up note:** CO₂ readings settle within a few minutes. The VOC index shows *warming up* for the first minute; afterwards, `100` represents your room's baseline air quality (higher values indicate cooking, cleaning, or other VOC sources).
 
 ### Battery edition: installing the 18650 backup cell
@@ -41,6 +47,8 @@ Plug the monitor into USB-C power. The start-up screen shows the firmware versio
 2. Gently pry the lid straight up using the notch under the USB-C port on the left and the notch on the right side *(lift straight up — do not tilt toward the front display)*.
 3. Insert the 18650 cell with **`+` facing right** (toward the slide switch).
 4. Lower the lid straight down until it clicks all around, slide the switch to **BAT ON**, and plug USB-C back in.
+
+![Battery edition status icons: charging, full, and on battery](img/user_guide/tft-battery-strip.png)
 
 | Status bar icon | Meaning |
 | --- | --- |
@@ -60,7 +68,9 @@ While on battery, the monitor automatically saves power (30 s CO₂ interval, di
 3. **Select your Wi-Fi:** tap your **2.4 GHz** Wi-Fi network and enter its password.
 4. **Set an admin password:** choose a password (at least 6 characters, no `:`) and confirm it. This protects your settings and updates (username is always `admin`), while readings stay viewable by anyone on your home network. *(Ticking **Skip** leaves settings open to anyone on your Wi-Fi.)*
 5. Tap **Connect**. Once connected, the page displays your monitor's local addresses — for example `http://stuffymeter-a1b2c3.local/` and `http://192.168.0.42/`.
-6. Switch your phone back to your home Wi-Fi and open that address.
+6. Switch your phone back to your home Wi-Fi and open that address (or visit **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** to find it automatically).
+
+![Phone Wi-Fi setup page](img/user_guide/web-setup-portal-en.png)
 
 The temporary `StuffyMeter-xxxxxx` hotspot closes automatically one minute after connecting.
 
@@ -68,9 +78,21 @@ The temporary `StuffyMeter-xxxxxx` hotspot closes automatically one minute after
 
 ---
 
-## 4. Using the web dashboard
+## 4. Find your monitor & use the web dashboard
 
-Open your monitor's address (`http://stuffymeter-xxxxxx.local/` or its IP address) in any browser on your Wi-Fi. You can always check both addresses on the monitor's **Device info** screen (short-press **BOOT** until it appears).
+### Option A — Automatic discovery (recommended)
+
+Open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** on any phone, tablet, or computer connected to the same Wi-Fi, then click **Scan Network** (allow Local Network Access if your browser prompts). It automatically discovers all Stuffy Meter devices on your LAN, shows live readings, lets you blink a monitor's LED to identify it, and opens its dashboard with one tap — you can even install it to your home screen as an app.
+
+![Stuffy Meter automatic discovery at cmwang.dev/stuffy-meter](img/user_guide/web-finder-en.png)
+
+### Option B — Direct address
+
+Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in any browser on your Wi-Fi. You can always check both addresses on the monitor's **Device info** screen (short-press **BOOT** until it appears).
+
+### Web dashboard tabs
+
+![Stuffy Meter web dashboard](img/user_guide/web-dashboard-en.png)
 
 | Tab | What you can do |
 | --- | --- |
@@ -82,15 +104,17 @@ Open your monitor's address (`http://stuffymeter-xxxxxx.local/` or its IP addres
 
 ### Install as an app on your phone (PWA)
 
-The web dashboard supports installation as a standalone app icon:
-- **iPhone / iPad (Safari):** open the dashboard, tap **Share** (`↑`), then **Add to Home Screen**.
-- **Android (Chrome) / Desktop (Chrome / Edge):** tap the install banner at the top of the dashboard (or browser menu > **Install app** / **Add to Home screen**).
+Both the monitor's dashboard and **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** support installation as a standalone app icon:
+- **iPhone / iPad (Safari):** tap **Share** (`↑`), then **Add to Home Screen**.
+- **Android (Chrome) / Desktop (Chrome / Edge):** tap the install banner at the top of the page (or browser menu > **Install app** / **Add to Home screen**).
 
 ---
 
 ## 5. Recommended settings
 
 Open the **Settings** tab (log in as user **`admin`** with your admin password). Changes take effect immediately without rebooting unless noted.
+
+![Settings tab showing System options](img/user_guide/web-settings-en.png)
 
 | Setting | What it does |
 | --- | --- |
@@ -107,6 +131,8 @@ Open the **Settings** tab (log in as user **`admin`** with your admin password).
 ---
 
 ## 6. Calibration
+
+![Device tab showing sensor status and Temperature / CO2 calibration](img/user_guide/web-device-en.png)
 
 ### Temperature calibration
 
@@ -139,6 +165,8 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
    - Optionally enable **Bot /status command** so you can send `/status` to your bot anytime to get live readings.
 5. Click **Save**, then click **Send test message** to verify delivery.
 
+![Telegram alerts settings card](img/user_guide/web-telegram-en.png)
+
 For more details, see [[Telegram Alerts|Telegram-Alerts]].
 
 ---
@@ -146,6 +174,8 @@ For more details, see [[Telegram Alerts|Telegram-Alerts]].
 ## 8. Firmware updates (Over Wi-Fi)
 
 Your Stuffy Meter updates itself over Wi-Fi — no USB cable is needed.
+
+![Firmware tab showing Automatic updates and Upload firmware](img/user_guide/web-firmware-en.png)
 
 - **Automatic updates (on by default):** the monitor checks GitHub for new releases and installs updates automatically at night (default **02:00–05:00** local time; Battery edition updates only while on USB power). If a new version ever fails health checks, the monitor **automatically rolls back** to the previous working version.
 - **Update immediately:** open the **Firmware** tab, click **Check now**, and if an update is available click **Update now**.
@@ -163,6 +193,8 @@ All Wi-Fi credentials, room name, calibration, and settings are preserved across
 ---
 
 ## 10. Button, LED & screen guide
+
+![On-device TFT screens: Main Dashboard, 24 h Trend Chart, and Device Info](img/user_guide/tft-screens-en.png)
 
 ### Buttons
 
@@ -193,7 +225,7 @@ All Wi-Fi credentials, room name, calibration, and settings are preserved across
 | Problem | Solution |
 | --- | --- |
 | **Cannot join Wi-Fi** | Confirm your network is **2.4 GHz** (not 5 GHz-only) and double-check the password. Hold **BOOT** for 3 seconds to reopen Wi-Fi setup. |
-| **`stuffymeter-xxxxxx.local` does not open** | Some Android devices do not resolve `.local` names. Short-press **BOOT** to view the **Device info** screen and open the IP address (e.g. `http://192.168.0.42/`) instead. |
+| **Cannot find the monitor / `.local` does not open** | Open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** and click **Scan Network** to discover it automatically, or short-press **BOOT** to view the **Device info** screen and open its IP address (e.g. `http://192.168.0.42/`) directly. |
 | **Forgot admin password** | Hold **BOOT** for **10 seconds** to factory reset, then reconnect via the Wi-Fi setup hotspot. |
 | **Temperature reads slightly high** | Allow 1–2 hours of warm-up with the case closed, then calibrate under **Device > Temperature calibration**. |
 | **Battery edition won't turn on with a new cell** | Plug in USB-C once with the switch at **BAT ON** to wake the battery protection circuit. |

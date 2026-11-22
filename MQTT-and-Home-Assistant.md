@@ -9,7 +9,7 @@
 
 ## MQTT
 
-Base topic `B` = setting `mqtt_prefix`, or `smartaq/<id>` when empty.
+Base topic `B` = setting `mqtt_prefix`, or `stuffymeter/<id>` when empty.
 
 | Topic | Dir | Retain | Payload |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ the retained discovery messages; protect the broker itself with
 `mqtt_user`/`mqtt_pass`.
 
 Home Assistant discovery (`mqtt_ha`, default on): retained configs under
-`homeassistant/<component>/smartaq_<id>/<object>/config` for CO2, temperature,
+`homeassistant/<component>/stuffymeter_<id>/<object>/config` for CO2, temperature,
 humidity, VOC index, dew point, air-quality level, Wi-Fi RSSI, uptime and free
 heap (diagnostic), plus `reboot` and `identify` buttons. Boards 4.x add a
 battery percent sensor (device class `battery`), the battery voltage
 (diagnostic, `suggested_display_precision` 2), a `power` binary sensor
 (on = USB) and a `battery_charging` binary sensor, all read from
-`B/health`. All share the device `smartaq_<id>` and `availability_topic
+`B/health`. All share the device `stuffymeter_<id>` and `availability_topic
 B/status`. Re-published when Home Assistant announces `online` on
 `homeassistant/status`.
