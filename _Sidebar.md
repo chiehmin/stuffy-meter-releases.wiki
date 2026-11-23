@@ -1,22 +1,22 @@
 ### Home
 
 - [[English|Home]]
-- [[繁體中文|Home-zh-Hant]]
+- [[繁體中文|首頁]]
 
 ### Quickstart
 
 - [[English|Quickstart]]
-- [[繁體中文|Quickstart-zh-Hant]]
+- [[繁體中文|快速入門指南]]
 
 ### Telegram Alerts
 
 - [[English|Telegram-Alerts]]
-- [[繁體中文|Telegram-Alerts-zh-Hant]]
+- [[繁體中文|Telegram-推播設定]]
 
 ### Prometheus & Grafana
 
 - [[English|Prometheus-and-Grafana]]
-- [[繁體中文|Prometheus-and-Grafana-zh-Hant]]
+- [[繁體中文|Prometheus-與-Grafana]]
 
 ### Smart Home & API
 

@@ -1,6 +1,6 @@
 # Telegram Alerts
 
-> **Languages:** **English** | [[繁體中文|Telegram-Alerts-zh-Hant]]
+> **Languages:** **English** | [[繁體中文|Telegram-推播設定]]
 
 Receive instant air-quality push alerts and recovery messages on your phone directly from your Stuffy Meter — no cloud account or extra server required.
 

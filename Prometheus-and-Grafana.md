@@ -1,6 +1,6 @@
 # Prometheus & Grafana Monitoring Stack
 
-> **Languages:** **English** | [[繁體中文|Prometheus-and-Grafana-zh-Hant]]
+> **Languages:** **English** | [[繁體中文|Prometheus-與-Grafana]]
 
 Run your own self-hosted **Prometheus + Grafana** stack on any machine with Docker (Linux server, Raspberry Pi, mini PC, Synology NAS, macOS, or Windows) to record **5 years of multi-room air-quality history**, view pre-built dashboards, log power cuts on Battery edition monitors, and receive custom alerts — or scrape `/metrics` directly from your own Prometheus server.
 

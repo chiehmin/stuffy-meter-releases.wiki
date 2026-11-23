@@ -1,6 +1,6 @@
 # Stuffy Meter
 
-> **Languages:** **English** | [[繁體中文|Home-zh-Hant]]
+> **Languages:** **English** | [[繁體中文|首頁]]
 
 Welcome to the **Stuffy Meter** user guide (firmware **v2.0.1**).
 
@@ -9,7 +9,7 @@ Welcome to the **Stuffy Meter** user guide (firmware **v2.0.1**).
 Choose your language to jump directly to the step-by-step setup guide:
 
 - **[[English — Quickstart Guide|Quickstart]]**
-- **[[繁體中文 — 快速入門指南|Quickstart-zh-Hant]]**
+- **[[繁體中文 — 快速入門指南|快速入門指南]]**
 
 ![Stuffy Meter](img/user_guide/device-photo-en.jpg)
 
