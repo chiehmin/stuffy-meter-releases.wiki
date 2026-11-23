@@ -2,7 +2,17 @@
 
 > **Languages:** [[English|Prometheus-and-Grafana]] | **繁體中文**
 
-在任何安裝 Docker 的機器（Linux 伺服器、Raspberry Pi、迷你電腦、Synology NAS、macOS 或 Windows）部署這套 **Prometheus + Grafana** 監控系統，即可保存**長達 5 年的多房間空氣品質歷史紀錄**、檢視預先建置好的中文／英文數值儀表板、記錄電池版的停電歷程，並設定自訂告警通知。
+在任何安裝 Docker 的機器（Linux 伺服器、Raspberry Pi、迷你電腦、Synology NAS、macOS 或 Windows）部署這套 **Prometheus + Grafana** 監控系統，即可保存**長達 5 年的多房間空氣品質歷史紀錄**、檢視預先建置好的儀表板、記錄電池版的停電歷程，並設定自訂告警通知。
+
+## 目錄
+
+- [包含內容](#包含內容)
+- [步驟一：下載並解壓縮監控套件](#步驟一下載並解壓縮監控套件)
+- [步驟二：使用 Docker 初始化並啟動](#步驟二使用-docker-初始化並啟動)
+- [步驟三：確認 Prometheus 已成功抓取監測器](#步驟三確認-prometheus-已成功抓取監測器)
+- [步驟四：開啟 Grafana 儀表板](#步驟四開啟-grafana-儀表板)
+- [設定房間名稱與手動指定 IP](#設定房間名稱與手動指定-ipdocker-desktop固定-ip)
+- [告警通知與常用指令](#告警通知與常用指令)
 
 ## 包含內容
 
@@ -26,7 +36,7 @@ cd stuffy-meter-monitoring
 
 主機需安裝 Docker 與 Compose 外掛（`docker compose`）。
 
-**推薦方式（使用 `stack.sh`：自動產生隨機 Grafana 密碼並避開已佔用的 Port）**：
+**Linux／Raspberry Pi／NAS／macOS 推薦方式（使用 `stack.sh`：自動產生隨機 Grafana 密碼並避開已佔用的 Port）**：
 
 ```sh
 bash stack.sh init
@@ -35,7 +45,7 @@ bash stack.sh up
 
 `stack.sh init` 會在畫面上顯示自動產生的 Grafana `admin` 密碼（日後隨時可用 `bash stack.sh password` 重新查詢）。
 
-**替代方式（直接使用標準 `docker compose`）**：
+**Windows PowerShell 或直接使用標準 `docker compose`（不需 `bash`）**：
 
 ```sh
 cp .env.example .env       # 編輯 .env 並設定 GRAFANA_ADMIN_PASSWORD

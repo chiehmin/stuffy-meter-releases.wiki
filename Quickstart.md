@@ -13,7 +13,7 @@ Everything you need to set up and manage your monitor is built directly into its
 | | USB edition | Battery edition |
 | --- | --- | --- |
 | **Power** | USB-C | USB-C + 18650 backup battery (keeps running for 2–3 days during a power cut) |
-| **Board rev** | `3.2` | `4.1` |
+| **How to tell** | No side switch (`rev 3.2`) | Slide switch (`BAT ON / OFF`) on the right side (`rev 4.1`) |
 
 Steps marked **Battery edition** apply only to the Battery edition.
 
@@ -36,9 +36,11 @@ Steps marked **Battery edition** apply only to the Battery edition.
 ## 1. What you need
 
 - Your Stuffy Meter, a USB-C cable, and any standard 5 V USB power adapter (phone charger).
-- **Battery edition:** one flat-top, unprotected **18650 Li-ion cell** (2500–3500 mAh, purchased separately).
+- **Battery edition:** one **flat-top, unprotected 18650 Li-ion cell** (2500–3500 mAh, purchased separately — protected or button-top cells are a few millimeters longer and will not fit; battery protection is already built into the Stuffy Meter board).
 - A **2.4 GHz** Wi-Fi network and its password *(the monitor does not support 5 GHz-only Wi-Fi)*.
 - A phone, tablet, or computer with a web browser on the same Wi-Fi.
+
+> **Best placement:** Place the monitor at desk or shelf height with open airflow around the vents. Avoid direct sunlight, air-conditioning vents, humidifiers, open window drafts, or breathing directly onto the sensor, as these can temporarily skew temperature and CO₂ readings.
 
 ---
 
@@ -59,7 +61,7 @@ Plug the monitor into USB-C power. The start-up screen shows the firmware versio
 
 1. Slide the power switch on the right side to **OFF** and unplug USB-C.
 2. Gently pry the lid straight up using the notch under the USB-C port on the left and the notch on the right side *(lift straight up — do not tilt toward the front display)*.
-3. Insert the 18650 cell with **`+` facing right** (toward the slide switch).
+3. Insert the 18650 cell with **`+` facing right** (toward the slide switch; **double-check polarity** and never insert the cell backwards).
 4. Lower the lid straight down until it clicks all around, slide the switch to **BAT ON**, and plug USB-C back in.
 
 ![Battery edition status icons: charging, full, and on battery](img/user_guide/tft-battery-strip.png)
@@ -79,6 +81,7 @@ While on battery, the monitor automatically saves power (30 s CO₂ interval, di
 
 1. **Join the setup Wi-Fi:** scan the QR code on the monitor's screen with your phone camera, or manually connect to the Wi-Fi network **`StuffyMeter-xxxxxx`** (no password).
 2. **Open the setup page:** it usually opens automatically. If not, open **`http://192.168.4.1/`** in your browser.
+   > **Phone says "No Internet"?** That is normal — the setup hotspot is local only. Tap **Keep / Stay Connected** (if `http://192.168.4.1/` still does not load, temporarily turn off mobile/cellular data during setup).
 3. **Select your Wi-Fi:** tap your **2.4 GHz** Wi-Fi network and enter its password.
 4. **Set an admin password:** choose a password (at least 6 characters, no `:`) and confirm it. This protects your settings and updates (username is always `admin`), while readings stay viewable by anyone on your home network. *(Ticking **Skip** leaves settings open to anyone on your Wi-Fi.)*
 5. Tap **Connect**. Once connected, the page displays your monitor's local addresses — for example `http://stuffymeter-a1b2c3.local/` and `http://192.168.0.42/`.
@@ -103,6 +106,17 @@ Open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** on any phone
 ### Option B — Direct address
 
 Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in any browser on your Wi-Fi. You can always check both addresses on the monitor's **Device info** screen (short-press **BOOT** until it appears).
+
+### Understanding your readings
+
+| Air quality | CO₂ (ppm) | VOC index | What it means & what to do |
+| --- | --- | --- | --- |
+| **Good** (Green) | `< 800` | `< 150` | Fresh indoor air — comfortable for focus and sleep. |
+| **Moderate** (Yellow) | `800–1200` | `150–250` | Getting slightly stuffy — consider cracking a window or running a fan. |
+| **Poor** (Orange) | `1200–1600` | `250–400` | Stuffy air that can cause drowsiness or headaches — ventilate soon. |
+| **Bad** (Red) | `> 1600` | `> 400` | Poor ventilation or strong fumes (cooking, cleaning, smoke) — open windows now. |
+
+> **Tip:** Outdoor fresh air is around **420 ppm CO₂**. A **VOC index of `100`** is your room's normal average (relative to the past 24 hours). Comfortable indoor relative humidity is typically **40–60 %**.
 
 ### Web dashboard tabs
 
@@ -134,13 +148,25 @@ Open the **Settings** tab (log in as user **`admin`** with your admin password).
 | --- | --- |
 | **Device name** | Friendly room name (e.g. `Living Room` or `客廳`). Shown in the web dashboard, the monitor's TFT status bar, Telegram alerts, and Home Assistant. |
 | **Language** | Display language (`English` or `繁體中文`) for the monitor screen, Telegram notifications, and web dashboard default. |
-| **Time zone** | POSIX time zone string for the on-screen clock and night mode (default `CST-8` for Taiwan UTC+8; e.g. `PST8PDT,M3.2.0,M11.1.0` for US Pacific, `CET-1CEST,M3.5.0,M10.5.0/3` for Central Europe). |
+| **Time zone** | Time zone string for the on-screen clock, night mode, and nightly updates (default `CST-8` for Taiwan / UTC+8; copy yours from the table below). |
 | **Active brightness / Dim after idle** | Adjust screen brightness (5–100 %) and optionally dim or turn off the screen after inactivity. |
 | **Night mode** | Automatically dim or turn off the screen during sleeping hours (e.g. `22` to `7` at `0 %`); pressing **BOOT** wakes the screen for 30 seconds. |
 | **Auto-cycle pages** | Automatically rotate through the readings and trend chart screens every N seconds (`0` = stay on main screen). |
 | **Use Fahrenheit (°F)** | Switch temperature display between °C and °F. |
 | **CO₂ / VOC alert thresholds** | Customize when air quality changes from *Good* -> *Moderate* -> *Poor* -> *Bad* (defaults: CO₂ 800 / 1200 / 1600 ppm; VOC 150 / 250 / 400). |
 | **Battery brightness / Screen off on battery** | *(Battery edition)* Lower brightness or keep the screen off during power cuts to maximize battery runtime (pressing **BOOT** wakes it for 30 s). |
+
+**Common time zone strings (copy & paste into *Time zone*):**
+
+| Region | Value |
+| --- | --- |
+| Taiwan / Hong Kong / Singapore (UTC+8) | `CST-8` |
+| Japan / South Korea (UTC+9) | `JST-9` |
+| US Pacific (Los Angeles / Seattle) | `PST8PDT,M3.2.0,M11.1.0` |
+| US Eastern (New York / Toronto) | `EST5EDT,M3.2.0,M11.1.0` |
+| UK (London) | `GMT0BST,M3.5.0/1,M10.5.0` |
+| Central Europe (Berlin / Paris) | `CET-1CEST,M3.5.0,M10.5.0/3` |
+| Australia Eastern (Sydney / Melbourne) | `AEST-10AEDT,M10.1.0,M4.1.0/3` |
 
 ---
 

@@ -4,6 +4,16 @@
 
 Run your own self-hosted **Prometheus + Grafana** stack on any machine with Docker (Linux server, Raspberry Pi, mini PC, Synology NAS, macOS, or Windows) to record **5 years of multi-room air-quality history**, view pre-built dashboards, log power cuts on Battery edition monitors, and receive custom alerts.
 
+## Contents
+
+- [What Is Included](#what-is-included)
+- [Step 1: Download & Extract the Stack](#step-1-download--extract-the-stack)
+- [Step 2: Initialize & Start with Docker](#step-2-initialize--start-with-docker)
+- [Step 3: Verify Prometheus Targets](#step-3-verify-prometheus-targets)
+- [Step 4: Open Grafana](#step-4-open-grafana)
+- [Naming Rooms & Manual IPs](#naming-rooms--manual-ips-docker-desktop--static-targets)
+- [Alerts & Everyday Commands](#alerts--everyday-commands)
+
 ## What Is Included
 
 - **Air quality dashboard** (Grafana home page): live CO₂, air-quality level, temperature, humidity, and VOC index across all rooms, 24 h / 7 d trends, time with good air, daily average CO₂, dew point, and absolute humidity.
@@ -26,7 +36,7 @@ cd stuffy-meter-monitoring
 
 Requires Docker with the Compose plugin (`docker compose`).
 
-**Recommended (`stack.sh` — automatically generates a random Grafana password and picks free ports):**
+**Recommended on Linux / Raspberry Pi / NAS / macOS (`stack.sh` — automatically generates a random Grafana password and picks free ports):**
 
 ```sh
 bash stack.sh init
@@ -35,7 +45,7 @@ bash stack.sh up
 
 `stack.sh init` prints the generated Grafana `admin` password once (run `bash stack.sh password` anytime to view it again).
 
-**Alternative (plain `docker compose` without `stack.sh`):**
+**Windows PowerShell or plain `docker compose` (no `bash` needed):**
 
 ```sh
 cp .env.example .env       # edit .env and set GRAFANA_ADMIN_PASSWORD
@@ -61,7 +71,7 @@ Open **`http://<host>:3000`** in your browser and sign in as **`admin`** with th
   ```sh
   bash stack.sh reload
   ```
-- **Docker Desktop (macOS / Windows) or static IPs:** mDNS multicast does not cross Docker Desktop's VM network, so list your monitors' IP addresses in `targets/static.yml` instead, then run `bash stack.sh reload`:
+- **Docker Desktop (macOS / Windows) or static IPs:** mDNS multicast does not cross Docker Desktop's VM network, so list your monitors' IP addresses in `targets/static.yml` instead (Prometheus automatically re-reads `targets/` every few seconds, or run `bash stack.sh reload`):
   ```yaml
   - targets: ["192.168.1.42:80"]
     labels:
