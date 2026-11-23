@@ -241,15 +241,20 @@ The official HACS integration **[ha-stuffy-meter](https://github.com/chiehmin/ha
 
 1. **Install via HACS:** click the **Open HACS Repository** button above (or in Home Assistant open **HACS → `⋮` → Custom repositories**, add `https://github.com/chiehmin/ha-stuffy-meter` with category **Integration**, and search for **Stuffy Meter**), click **Download**, and restart Home Assistant.
 2. **Automatic discovery:** after restarting, go to **Settings → Devices & services**. Any Stuffy Meter on your Wi-Fi appears automatically under **Discovered** — click **Add** (or **Configure**) and confirm. *(You can also add it manually by IP or `stuffymeter-xxxxxx.local`.)*
-3. **Ready to use:** all sensors (CO₂, temperature, humidity, VOC index, dew point, absolute humidity, air quality, Wi-Fi signal, uptime, plus battery & USB power on Battery edition) and the **Identify** button work with no password. Enter your admin password only if you want to use the **Restart** button. Renaming your monitor (`Device name`) or updating firmware syncs automatically.
+3. **Ready to use:** all sensors (CO₂, temperature, humidity, VOC index, dew point, absolute humidity, air quality, Wi-Fi signal, uptime, firmware version, plus battery & USB power on Battery edition), update availability status, and the **Identify** button work with no password. Enter your admin password in the integration options only if you set one on the monitor and want to trigger **Restart**, **Check for updates**, or **Firmware** OTA installation from Home Assistant. Renaming your monitor (`Device name`) or updating firmware syncs automatically.
+4. **In-app OTA firmware updates:** the native **Firmware** update entity surfaces new releases automatically in **Settings → Updates** and on the device page with release notes links, live download progress (0–100%), and one-click OTA installation. Click **Check for updates** anytime to check immediately.
 
 **Setup — automatic discovery & confirmation:**
 
 ![Home Assistant auto-discovery and Stuffy Meter setup dialog](img/user_guide/ha-setup-en.png)
 
-**Result — Stuffy Meter device & live sensors in Home Assistant:**
+**Result — Stuffy Meter device, live sensors & firmware update status in Home Assistant:**
 
-![Stuffy Meter device page in Home Assistant showing live sensors, controls, and diagnostics](img/user_guide/ha-device-en.png)
+![Stuffy Meter device page in Home Assistant showing live sensors, firmware update controls, and diagnostics](img/user_guide/ha-device-en.png)
+
+**One-click OTA firmware update directly in Home Assistant:**
+
+![Home Assistant firmware update dialog for Stuffy Meter showing installed and available versions, release notes link, and Update button](img/user_guide/ha-ota-en.png)
 
 ### Home Assistant — Built-in MQTT Auto-Discovery (Alternative)
 

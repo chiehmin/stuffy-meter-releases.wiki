@@ -7,11 +7,14 @@ If you do not already run an MQTT broker, install the official **[ha-stuffy-mete
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chiehmin&repository=ha-stuffy-meter&category=integration)
 
 1. Click the badge above (or add `https://github.com/chiehmin/ha-stuffy-meter` as a custom **Integration** repository in HACS), click **Download**, and restart Home Assistant.
-2. Open **Settings → Devices & services** — your Stuffy Meter appears automatically under **Discovered**. Click **Add** (or **Configure**) and confirm (admin password is optional and only needed for the **Restart** button).
+2. Open **Settings → Devices & services** — your Stuffy Meter appears automatically under **Discovered**. Click **Add** (or **Configure**) and confirm (admin password is optional and only needed for **Restart**, **Check for updates**, and **Firmware** OTA installation when an admin password is set on the monitor).
+3. **In-app OTA firmware updates:** the native **Firmware** update entity surfaces new releases in **Settings → Updates** and on the device page with release notes links, live download progress (0–100%), and one-click OTA installation (plus a **Check for updates** button and **Firmware version** sensor).
 
 ![Home Assistant auto-discovery and Stuffy Meter setup dialog](img/user_guide/ha-setup-en.png)
 
-![Stuffy Meter device page in Home Assistant showing live sensors, controls, and diagnostics](img/user_guide/ha-device-en.png)
+![Stuffy Meter device page in Home Assistant showing live sensors, firmware update controls, and diagnostics](img/user_guide/ha-device-en.png)
+
+![Home Assistant firmware update dialog for Stuffy Meter showing installed and available versions, release notes link, and Update button](img/user_guide/ha-ota-en.png)
 
 ---
 
