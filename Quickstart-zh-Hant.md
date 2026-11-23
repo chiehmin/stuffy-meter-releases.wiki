@@ -1,6 +1,6 @@
 # Stuffy Meter 快速入門指南
 
-> [[English|Quickstart]] | **繁體中文**
+> **Languages:** [[English|Quickstart]] | **繁體中文**
 
 歡迎使用 **Stuffy Meter**！這是一台 Wi-Fi 空氣品質監測器，可即時量測 **CO₂（二氧化碳）**、**溫度**、**相對濕度**、**露點**、**絕對濕度** 與 **VOC 揮發性有機物指數**。
 

@@ -1,6 +1,6 @@
 # Stuffy Meter Quickstart
 
-> **English** | [[繁體中文|Quickstart-zh-Hant]]
+> **Languages:** **English** | [[繁體中文|Quickstart-zh-Hant]]
 
 Welcome to **Stuffy Meter** — a Wi-Fi air-quality monitor measuring **CO₂**, **temperature**, **relative humidity**, **dew point**, **absolute humidity**, and **VOC index** (volatile organic compounds).
 

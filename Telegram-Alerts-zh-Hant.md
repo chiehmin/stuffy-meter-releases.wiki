@@ -1,6 +1,6 @@
 # Telegram 空氣品質推播設定
 
-> [[English|Telegram-Alerts]] | **繁體中文**
+> **Languages:** [[English|Telegram-Alerts]] | **繁體中文**
 
 當房間的 CO₂ 或 VOC 超標時，Stuffy Meter 會直接發送 Telegram 推播通知至您的手機；當空氣恢復良好後也會自動發送恢復通知，全程不需要額外的伺服器或雲端帳號。
 
