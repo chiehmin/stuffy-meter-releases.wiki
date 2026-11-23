@@ -205,7 +205,13 @@
    - 若希望隨時查詢目前空氣品質，可開啟 **啟用 /status 查詢指令**，之後在聊天室傳送 `/status` 機器人即會回報即時數值。
 5. 點擊 **儲存**，再點擊 **發送測試訊息** 確認是否收到通知。
 
+**設定畫面**
+
 ![Telegram 推播通知設定畫面](img/user_guide/web-telegram-zh.png)
+
+**完成畫面（Telegram 實際收到的推播警報）**
+
+![Stuffy Meter Telegram 空氣品質警報推播通知範例](img/user_guide/telegram-alert-zh.png)
 
 詳細說明請見 [[Telegram 通知設定|Telegram-Alerts-zh-Hant]]。
 

@@ -205,7 +205,13 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
    - Optionally enable **Bot /status command** so you can send `/status` to your bot anytime to get live readings.
 5. Click **Save**, then click **Send test message** to verify delivery.
 
+**Settings:**
+
 ![Telegram alerts settings card](img/user_guide/web-telegram-en.png)
+
+**Result — example alert in Telegram:**
+
+![Example Stuffy Meter Telegram air-quality alert notification](img/user_guide/telegram-alert-en.png)
 
 For more details, see [[Telegram Alerts|Telegram-Alerts]].
 

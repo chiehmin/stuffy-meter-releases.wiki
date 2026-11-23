@@ -4,6 +4,8 @@
 
 Receive instant air-quality push alerts and recovery messages on your phone directly from your Stuffy Meter — no cloud account or extra server required.
 
+![Example Stuffy Meter Telegram air-quality alert notification](img/user_guide/telegram-alert-en.png)
+
 ## Step-by-Step Setup
 
 1. **Create a bot:** open Telegram, message **`@BotFather`**, send `/newbot`, choose a name and username, and copy the **Bot token** (e.g. `123456789:AAH...`).

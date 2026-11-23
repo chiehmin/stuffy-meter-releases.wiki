@@ -4,6 +4,8 @@
 
 當房間的 CO₂ 或 VOC 超標時，Stuffy Meter 會直接發送 Telegram 推播通知至您的手機；當空氣恢復良好後也會自動發送恢復通知，全程不需要額外的伺服器或雲端帳號。
 
+![Stuffy Meter Telegram 空氣品質警報推播通知範例](img/user_guide/telegram-alert-zh.png)
+
 ## 設定步驟
 
 1. **建立機器人**：開啟 Telegram 搜尋 **`@BotFather`**，傳送 `/newbot`，依指示輸入機器人名稱與帳號，並複製產生的 **機器人 Token**（格式類似 `123456789:AAH...`）。
