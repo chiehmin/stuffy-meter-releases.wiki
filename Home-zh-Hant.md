@@ -13,7 +13,7 @@
 
 Stuffy Meter 是一台 Wi-Fi 空氣品質監測器，可即時量測 **CO₂（二氧化碳）、溫度、相對濕度、露點、絕對濕度與 VOC 指數**，所有功能皆透過內建網頁儀表板管理，不需額外 App 或雲端帳號。
 
-> **自動尋找裝置：**用同一 Wi-Fi 下的手機或電腦開啟 **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)**，即可自動探索區網內的 Stuffy Meter 並一鍵開啟儀表板。
+> **自動尋找裝置**：用同一 Wi-Fi 下的手機或電腦開啟 **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)**，即可自動探索區網內的 Stuffy Meter 並一鍵開啟儀表板。
 
 | 版本 | 供電方式 | 主機板 |
 | --- | --- | --- |
