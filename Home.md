@@ -2,7 +2,7 @@
 
 > **Languages:** **English** | [[繁體中文|Home-zh-Hant]]
 
-Welcome to the **Stuffy Meter** user guide (firmware **v2.0.0**).
+Welcome to the **Stuffy Meter** user guide (firmware **v2.0.1**).
 
 ## Quickstart — Set Up Your Device
 
@@ -37,4 +37,4 @@ Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, rela
 
 ## Downloads
 
-Most monitors update automatically over Wi-Fi. Firmware update images (`.bin`), 3D-printable case files (`.stl`), and the Prometheus + Grafana Docker stack (`stuffy_meter_monitoring_v2.0.0.tar.gz`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).
+Most monitors update automatically over Wi-Fi. Firmware update images (`.bin`), 3D-printable case files (`.stl`), and the Prometheus + Grafana Docker stack (`stuffy_meter_monitoring_v2.0.1.tar.gz`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).
