@@ -26,6 +26,7 @@ Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, rela
 
 - **[[Quickstart Guide|Quickstart]]** — Power on, Wi-Fi setup on your phone, web dashboard & app install, recommended settings, calibration, Telegram alerts, Wi-Fi updates, button/LED guide, and troubleshooting.
 - **[[Telegram Alerts|Telegram-Alerts]]** — Instant air-quality push notifications and `/status` bot commands.
+- **[[Prometheus & Grafana|Prometheus-and-Grafana]]** — Self-hosted Docker Compose stack with 5-year history, pre-built Grafana dashboards, mDNS auto-discovery, and alert rules.
 
 ## Smart Home & Integrations
 
@@ -34,6 +35,6 @@ Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, rela
 - **[[REST API|REST-API]]** — Local HTTP JSON API for live readings, 1 h / 24 h / 7 d history, configuration, and automation.
 - **[[Prometheus Metrics|Prometheus-Metrics]]** — Local `/metrics` exporter for Prometheus & Grafana dashboards.
 
-## Firmware Downloads
+## Downloads
 
-Most monitors update automatically over Wi-Fi. Release notes, update images (`.bin`), and 3D-printable case files (`.stl`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).
+Most monitors update automatically over Wi-Fi. Firmware update images (`.bin`), 3D-printable case files (`.stl`), and the Prometheus + Grafana Docker stack (`stuffy_meter_monitoring_v2.0.0.tar.gz`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).

@@ -13,6 +13,11 @@
 - [[English|Telegram-Alerts]]
 - [[繁體中文|Telegram-Alerts-zh-Hant]]
 
+### Prometheus & Grafana
+
+- [[English|Prometheus-and-Grafana]]
+- [[繁體中文|Prometheus-and-Grafana-zh-Hant]]
+
 ### Integrations
 
 - [[MQTT & Home Assistant|MQTT-and-Home-Assistant]]

@@ -17,6 +17,20 @@ Everything you need to set up and manage your monitor is built directly into its
 
 Steps marked **Battery edition** apply only to the Battery edition.
 
+## Table of Contents
+
+1. [What you need](#1-what-you-need)
+2. [Power it on](#2-power-it-on)
+3. [Connect to Wi-Fi](#3-connect-to-wi-fi)
+4. [Find your monitor & use the web dashboard](#4-find-your-monitor--use-the-web-dashboard)
+5. [Recommended settings](#5-recommended-settings)
+6. [Calibration](#6-calibration)
+7. [Telegram push alerts & `/status` bot](#7-telegram-push-alerts--status-bot)
+8. [Firmware updates (Over Wi-Fi)](#8-firmware-updates-over-wi-fi)
+9. [Home Assistant & smart home integrations (optional)](#9-home-assistant--smart-home-integrations-optional)
+10. [Button, LED & screen guide](#10-button-led--screen-guide)
+11. [Troubleshooting](#11-troubleshooting)
+
 ---
 
 ## 1. What you need
@@ -209,9 +223,9 @@ The official HACS integration **[ha-stuffy-meter](https://github.com/chiehmin/ha
 
 Already running an MQTT broker? Open **Settings → MQTT** on your monitor's web dashboard, enter your MQTT broker address (e.g. `mqtt://192.168.1.10:1883`), username, and password, keep **Home Assistant discovery** turned on, and click **Save**. See [[MQTT & Home Assistant|MQTT-and-Home-Assistant]].
 
-### REST API & Prometheus
+### Prometheus, Grafana & REST API
 
-Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus metrics (`/metrics`) are available directly on port 80. See [[REST API|REST-API]] and [[Prometheus Metrics|Prometheus-Metrics]].
+Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus metrics (`/metrics`) are available directly on port 80. For multi-room long-term history (5-year retention), pre-built Grafana dashboards, and alert rules in Docker, see [[Prometheus & Grafana|Prometheus-and-Grafana]]. For endpoint details, see [[REST API|REST-API]] and [[Prometheus Metrics|Prometheus-Metrics]].
 
 ---
 

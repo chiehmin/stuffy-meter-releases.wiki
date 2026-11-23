@@ -17,6 +17,20 @@
 
 標示 **電池版** 的步驟僅適用於電池版機型。
 
+## 目錄
+
+1. [準備項目](#1-準備項目)
+2. [開機](#2-開機)
+3. [連線至 Wi-Fi](#3-連線至-wi-fi)
+4. [尋找裝置與使用網頁儀表板](#4-尋找裝置與使用網頁儀表板)
+5. [建議調整的常用設定](#5-建議調整的常用設定)
+6. [感測器校正](#6-感測器校正)
+7. [設定 Telegram 空氣品質推播與 `/status` 指令](#7-設定-telegram-空氣品質推播與-status-指令)
+8. [透過 Wi-Fi 更新韌體（不需接線）](#8-透過-wi-fi-更新韌體不需接線)
+9. [整合至 Home Assistant 與智慧家庭（選用）](#9-整合至-home-assistant-與智慧家庭選用)
+10. [按鍵、指示燈與螢幕說明](#10-按鍵指示燈與螢幕說明)
+11. [常見問題排解](#11-常見問題排解)
+
 ---
 
 ## 1. 準備項目
@@ -209,9 +223,9 @@ Stuffy Meter 透過 Wi-Fi 即可完成韌體更新，不需要連接電腦或 US
 
 若家中已有 MQTT Broker，可在監測器網頁 **設定 → MQTT** 填入 Broker 位址（例如 `mqtt://192.168.1.10:1883`）、帳號與密碼，保持 **Home Assistant 自動探索** 開啟並儲存即可。詳見 [[MQTT & Home Assistant|MQTT-and-Home-Assistant]]。
 
-### REST API 與 Prometheus
+### Prometheus、Grafana 與 REST API
 
-裝置於 Port 80 提供 JSON 即時狀態（`/api/status`）、歷史紀錄（`/api/history`）與 Prometheus 指標（`/metrics`）。詳見 [[REST API|REST-API]] 與 [[Prometheus Metrics|Prometheus-Metrics]]。
+裝置於 Port 80 提供 JSON 即時狀態（`/api/status`）、歷史紀錄（`/api/history`）與 Prometheus 指標（`/metrics`）。若需要多房間長期歷史紀錄（預設保留 5 年）、現成 Grafana 儀表板與告警規則，請見 [[Prometheus 與 Grafana 設定|Prometheus-and-Grafana-zh-Hant]]；端點規格詳見 [[REST API|REST-API]] 與 [[Prometheus Metrics|Prometheus-Metrics]]。
 
 ---
 
