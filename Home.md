@@ -11,7 +11,7 @@ Choose your language to jump directly to the step-by-step setup guide:
 - **[[English — Quickstart Guide|Quickstart]]**
 - **[[繁體中文 — 快速入門指南|Quickstart-zh-Hant]]**
 
-![Stuffy Meter](img/user_guide/device-photo-zh.jpg)
+![Stuffy Meter](img/user_guide/device-photo-en.jpg)
 
 Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, relative humidity, dew point, absolute humidity, and VOC index**, managed completely through its built-in web dashboard — no extra apps or cloud accounts needed.
 

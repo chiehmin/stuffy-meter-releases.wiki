@@ -4,7 +4,7 @@
 
 Welcome to **Stuffy Meter** — a Wi-Fi air-quality monitor measuring **CO₂**, **temperature**, **relative humidity**, **dew point**, **absolute humidity**, and **VOC index** (volatile organic compounds).
 
-![Stuffy Meter on desk](img/user_guide/device-photo-zh.jpg)
+![Stuffy Meter on desk](img/user_guide/device-photo-en.jpg)
 
 Everything you need to set up and manage your monitor is built directly into its web dashboard — no extra apps, cables, or cloud accounts are required.
 
