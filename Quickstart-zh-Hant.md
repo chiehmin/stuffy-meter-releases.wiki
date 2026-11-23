@@ -194,8 +194,16 @@ Stuffy Meter 透過 Wi-Fi 即可完成韌體更新，不需要連接電腦或 US
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=chiehmin&repository=ha-stuffy-meter&category=integration)
 
 1. **透過 HACS 安裝**：點擊上方 **Open HACS Repository** 按鈕（或在 Home Assistant 開啟 **HACS → 右上角 `⋮` → 自訂儲存庫**，加入 `https://github.com/chiehmin/ha-stuffy-meter`，類型選 **整合（Integration）** 後搜尋 **Stuffy Meter**），點擊 **下載** 並重新啟動 Home Assistant。
-2. **自動探索新增**：重啟後開啟 **設定 → 裝置與服務**，同區網內的 Stuffy Meter 會自動出現在「已探索」清單中，點擊 **設定** 確認即可完成。（*亦可手動選擇「新增整合」輸入 IP 或 `stuffymeter-xxxxxx.local`。*）
-3. **立即使用**：所有感測器（CO₂、溫度、濕度、VOC 指數、露點、絕對濕度、空氣品質等級、Wi-Fi 訊號、運行時間，電池版另含電量、電壓與充電狀態）及 **辨識（閃燈）** 按鈕皆不需密碼即可使用；僅 **重新開機** 按鈕需要填寫管理員密碼。修改裝置名稱或更新韌體也會自動同步。
+2. **自動探索新增**：重啟後開啟 **設定 → 裝置與服務**，同區網內的 Stuffy Meter 會自動出現在「已掃描」（或「已探索」）清單中，點擊 **增加** 確認即可完成。（*亦可手動選擇「增加整合」輸入 IP 或 `stuffymeter-xxxxxx.local`。*）
+3. **立即使用**：所有感測器（CO₂、溫度、濕度、VOC 指數、露點、絕對濕度、空氣品質等級、Wi-Fi 訊號、運行時間，電池版另含電量、電壓與充電狀態）及 **Identify（辨識閃燈）** 按鈕皆不需密碼即可使用；僅 **Restart（重新開機）** 按鈕需要填寫管理員密碼。修改裝置名稱或更新韌體也會自動同步。
+
+**設定畫面（自動探索與確認）**
+
+![Home Assistant 自動探索與 Stuffy Meter 加入確認畫面](img/user_guide/ha-setup-zh.png)
+
+**完成畫面（Home Assistant 裝置頁與即時感測器）**
+
+![Home Assistant 中的 Stuffy Meter 裝置頁，顯示各項即時感測器、控制按鈕與診斷資訊](img/user_guide/ha-device-zh.png)
 
 ### Home Assistant — 內建 MQTT 自動探索（另一種方式）
 
