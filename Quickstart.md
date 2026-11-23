@@ -8,7 +8,7 @@ Welcome to **Stuffy Meter** — a Wi-Fi air-quality monitor measuring **CO₂**,
 
 Everything you need to set up and manage your monitor is built directly into its web dashboard — no extra apps, cables, or cloud accounts are required.
 
-> **Tip — Find your monitor automatically:** Once your monitor is on your Wi-Fi, open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** on any phone or computer on the same network to automatically discover your Stuffy Meter(s) and jump straight to their dashboard.
+> **Tip — Find your monitor automatically:** Once your monitor is on your Wi-Fi, open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** on any phone or computer on the same network to automatically discover your Stuffy Meter(s) and jump straight to their dashboard.
 
 | | USB edition | Battery edition |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ While on battery, the monitor automatically saves power (30 s CO₂ interval, di
 3. **Select your Wi-Fi:** tap your **2.4 GHz** Wi-Fi network and enter its password.
 4. **Set an admin password:** choose a password (at least 6 characters, no `:`) and confirm it. This protects your settings and updates (username is always `admin`), while readings stay viewable by anyone on your home network. *(Ticking **Skip** leaves settings open to anyone on your Wi-Fi.)*
 5. Tap **Connect**. Once connected, the page displays your monitor's local addresses — for example `http://stuffymeter-a1b2c3.local/` and `http://192.168.0.42/`.
-6. Switch your phone back to your home Wi-Fi and open that address (or visit **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** to find it automatically).
+6. Switch your phone back to your home Wi-Fi and open that address (or visit **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** to find it automatically).
 
 ![Phone Wi-Fi setup page](img/user_guide/web-setup-portal-en.png)
 
@@ -99,9 +99,9 @@ The temporary `StuffyMeter-xxxxxx` hotspot closes automatically one minute after
 
 ### Option A — Automatic discovery (recommended)
 
-Open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** on any phone, tablet, or computer connected to the same Wi-Fi, then click **Scan Network** (allow Local Network Access if your browser prompts). It automatically discovers all Stuffy Meter devices on your LAN, shows live readings, lets you blink a monitor's LED to identify it, and opens its dashboard with one tap — you can even install it to your home screen as an app.
+Open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** on any phone, tablet, or computer connected to the same Wi-Fi, then click **Scan Network** (allow Local Network Access if your browser prompts). It automatically discovers all Stuffy Meter devices on your LAN, shows live readings, lets you blink a monitor's LED to identify it, and opens its dashboard with one tap — you can even install it to your home screen as an app.
 
-![Stuffy Meter automatic discovery at cmwang.dev/stuffy-meter](img/user_guide/web-finder-en.png)
+![Stuffy Meter automatic discovery at cmwang.dev/stuffy-meter/discovery/](img/user_guide/web-finder-en.png)
 
 ### Option B — Direct address
 
@@ -132,7 +132,7 @@ Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in 
 
 ### Install as an app on your phone (PWA)
 
-Both the monitor's dashboard and **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** support installation as a standalone app icon:
+Both the monitor's dashboard and **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** support installation as a standalone app icon:
 - **iPhone / iPad (Safari):** tap **Share** (`↑`), then **Add to Home Screen**.
 - **Android (Chrome) / Desktop (Chrome / Edge):** tap the install banner at the top of the page (or browser menu > **Install app** / **Add to Home screen**).
 
@@ -229,6 +229,13 @@ Your Stuffy Meter updates itself over Wi-Fi — no USB cable is needed.
 
 All Wi-Fi credentials, room name, calibration, and settings are preserved across updates.
 
+### Privacy & anonymous diagnostics
+
+To help spot firmware crashes, sensor faults, and OTA rollbacks early, Stuffy Meter sends a brief anonymous health ping once a day (plus a structured crash summary if the firmware ever reboots abnormally) via Google Analytics 4 Measurement Protocol (`non_personalized_ads: true`).
+
+- **Zero personal data:** no Wi-Fi SSID, hostname, room name, raw MAC address, or air-quality readings (CO₂, temperature, humidity, VOC) are ever sent. Devices are identified only by a one-way hashed anonymous ID.
+- **Easy opt-out:** uncheck **Send anonymous health & crash telemetry** during Wi-Fi setup, or turn off **Anonymous telemetry** anytime under **Settings → System**.
+
 ---
 
 ## 9. Home Assistant & smart home integrations (optional)
@@ -299,7 +306,7 @@ Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus met
 | Problem | Solution |
 | --- | --- |
 | **Cannot join Wi-Fi** | Confirm your network is **2.4 GHz** (not 5 GHz-only) and double-check the password. Hold **BOOT** for 3 seconds to reopen Wi-Fi setup. |
-| **Cannot find the monitor / `.local` does not open** | Open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** and click **Scan Network** to discover it automatically, or short-press **BOOT** to view the **Device info** screen and open its IP address (e.g. `http://192.168.0.42/`) directly. |
+| **Cannot find the monitor / `.local` does not open** | Open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** and click **Scan Network** to discover it automatically, or short-press **BOOT** to view the **Device info** screen and open its IP address (e.g. `http://192.168.0.42/`) directly. |
 | **Forgot admin password** | Hold **BOOT** for **10 seconds** to factory reset, then reconnect via the Wi-Fi setup hotspot. |
 | **Temperature reads slightly high** | Allow 1–2 hours of warm-up with the case closed, then calibrate under **Device > Temperature calibration**. |
 | **Battery edition won't turn on with a new cell** | Plug in USB-C once with the switch at **BAT ON** to wake the battery protection circuit. |

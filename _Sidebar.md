@@ -25,6 +25,7 @@
 
 ### Links
 
-- [Find My Monitor (cmwang.dev)](https://cmwang.dev/stuffy-meter)
+- [Official Product Page (cmwang.dev)](https://cmwang.dev/stuffy-meter)
+- [Find My Monitor (cmwang.dev)](https://cmwang.dev/stuffy-meter/discovery/)
 - [Home Assistant (HACS)](https://github.com/chiehmin/ha-stuffy-meter)
 - [Latest Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest)

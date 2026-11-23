@@ -65,7 +65,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.0.1_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.1.0_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -79,9 +79,9 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
   OTA, logs), **setup** (admin, but open for clients on the setup access
   point while the Wi-Fi setup portal is active, or while no Wi-Fi is
   configured yet; never for LAN clients while auth is on).
-- `POST /api/wifi` may also carry `"admin_pass"`, stored in the same update
-  as the Wi-Fi credentials (`400` and nothing stored if a value is invalid).
-  It is taken only while no admin password is set, or with admin
+- `POST /api/wifi` may also carry `"admin_pass"` and an optional boolean `"telemetry"`
+  (stored in the same update as the Wi-Fi credentials; `400` and nothing stored if a value is invalid).
+  `"admin_pass"` is taken only while no admin password is set, or with admin
   credentials; otherwise the answer is `403`, so the open setup portal of a
   configured monitor cannot change the password.
 - Cross-origin access: `GET /api/status` and `POST /api/identify` may be
@@ -328,12 +328,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.0.1", "url": "hw3.2/stuffymeter-2.0.1.bin",
+{"project": "stuffymeter", "version": "2.1.0", "url": "hw3.2/stuffymeter-2.1.0.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.0.1", "url": "hw3.2/stuffymeter-2.0.1.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.1.0", "url": "hw3.2/stuffymeter-2.1.0.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.0.1", "url": "hw4.1/stuffymeter_hw4-2.0.1.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.1.0", "url": "hw4.1/stuffymeter_hw4-2.1.0.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 

@@ -2,7 +2,7 @@
 
 > **Languages:** **English** | [[繁體中文|首頁]]
 
-Welcome to the **Stuffy Meter** user guide (firmware **v2.0.1**).
+Welcome to the **Stuffy Meter** user guide (firmware **v2.1.0**).
 
 ## Quickstart — Set Up Your Device
 
@@ -15,7 +15,7 @@ Choose your language to jump directly to the step-by-step setup guide:
 
 Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, relative humidity, dew point, absolute humidity, and VOC index**, managed completely through its built-in web dashboard — no extra apps or cloud accounts needed.
 
-> **Find your monitor automatically:** Open **[cmwang.dev/stuffy-meter](https://cmwang.dev/stuffy-meter)** on any phone or computer connected to the same Wi-Fi to automatically discover your Stuffy Meter and open its dashboard.
+> **Find your monitor automatically:** Open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** on any phone or computer connected to the same Wi-Fi to automatically discover your Stuffy Meter and open its dashboard.
 
 | Edition | Power | Board |
 | --- | --- | --- |
