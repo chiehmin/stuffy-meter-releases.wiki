@@ -251,7 +251,7 @@ Stuffy Meter 透過 Wi-Fi 即可完成韌體更新，不需要連接電腦或 US
 
 ### Prometheus、Grafana 與 REST API
 
-裝置於 Port 80 提供 JSON 即時狀態（`/api/status`）、歷史紀錄（`/api/history`）與 Prometheus 指標（`/metrics`）。若需要多房間長期歷史紀錄（預設保留 5 年）、現成 Grafana 儀表板與告警規則，請見 [[Prometheus 與 Grafana 設定|Prometheus-and-Grafana-zh-Hant]]；端點規格詳見 [[REST API|REST-API]] 與 [[Prometheus Metrics|Prometheus-Metrics]]。
+裝置於 Port 80 提供 JSON 即時狀態（`/api/status`）、歷史紀錄（`/api/history`）與 Prometheus 指標（`/metrics`）。若需要多房間長期歷史紀錄（預設保留 5 年）、現成 Grafana 儀表板、告警規則與 `/metrics` 指標抓取參考，請見 [[Prometheus 與 Grafana 設定|Prometheus-and-Grafana-zh-Hant]]；JSON 端點規格詳見 [[REST API|REST-API]]。
 
 ---
 

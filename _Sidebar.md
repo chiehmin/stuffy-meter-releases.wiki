@@ -18,11 +18,10 @@
 - [[English|Prometheus-and-Grafana]]
 - [[繁體中文|Prometheus-and-Grafana-zh-Hant]]
 
-### Integrations
+### Smart Home & API
 
 - [[MQTT & Home Assistant|MQTT-and-Home-Assistant]]
 - [[REST API|REST-API]]
-- [[Prometheus Metrics|Prometheus-Metrics]]
 
 ### Links
 

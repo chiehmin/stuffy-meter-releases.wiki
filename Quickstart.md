@@ -251,7 +251,7 @@ Already running an MQTT broker? Open **Settings → MQTT** on your monitor's web
 
 ### Prometheus, Grafana & REST API
 
-Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus metrics (`/metrics`) are available directly on port 80. For multi-room long-term history (5-year retention), pre-built Grafana dashboards, and alert rules in Docker, see [[Prometheus & Grafana|Prometheus-and-Grafana]]. For endpoint details, see [[REST API|REST-API]] and [[Prometheus Metrics|Prometheus-Metrics]].
+Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus metrics (`/metrics`) are available directly on port 80. For multi-room long-term history (5-year retention), pre-built Grafana dashboards, alert rules in Docker, and `/metrics` scraping & PromQL reference, see [[Prometheus & Grafana|Prometheus-and-Grafana]]. For JSON endpoint details, see [[REST API|REST-API]].
 
 ---
 
