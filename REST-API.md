@@ -65,7 +65,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.1.2_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.1.3_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -329,12 +329,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.1.2", "url": "hw3.2/stuffymeter-2.1.2.bin",
+{"project": "stuffymeter", "version": "2.1.3", "url": "hw3.2/stuffymeter-2.1.3.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.1.2", "url": "hw3.2/stuffymeter-2.1.2.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.1.3", "url": "hw3.2/stuffymeter-2.1.3.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.1.2", "url": "hw4.1/stuffymeter_hw4-2.1.2.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.1.3", "url": "hw4.1/stuffymeter_hw4-2.1.3.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
