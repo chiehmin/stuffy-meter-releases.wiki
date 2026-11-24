@@ -83,29 +83,36 @@ While on battery, the monitor automatically saves power (30 s CO₂ interval, di
 2. **Open the setup page:** it usually opens automatically. If not, open **`http://192.168.4.1/`** in your browser.
    > **Phone says "No Internet"?** That is normal — the setup hotspot is local only. Tap **Keep / Stay Connected** (if `http://192.168.4.1/` still does not load, temporarily turn off mobile/cellular data during setup).
 3. **Select your Wi-Fi:** tap your **2.4 GHz** Wi-Fi network and enter its password.
-4. **Set an admin password:** choose a password (at least 6 characters, no `:`) and confirm it. This protects your settings and updates (username is always `admin`), while readings stay viewable by anyone on your home network. *(Ticking **Skip** leaves settings open to anyone on your Wi-Fi.)*
-5. Tap **Connect**. Once connected, the page displays your monitor's local addresses — for example `http://stuffymeter-a1b2c3.local/` and `http://192.168.0.42/`.
-6. Switch your phone back to your home Wi-Fi and open that address (or visit **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** to find it automatically).
+4. **Personalize in one step:** optionally enter a **Room name** (e.g. `Living Room` or `客廳` — shown on the monitor's screen, web dashboard, Telegram alerts, and Home Assistant immediately). **Language** and **Time zone** are auto-detected from your browser so the clock, night mode, and interface work right away *(you can adjust them here or anytime later in Settings)*.
+5. **Set an admin password:** choose a password (at least 6 characters, no `:`) and confirm it. This protects your settings and updates (username is always `admin`), while readings stay viewable by anyone on your home network. *(Ticking **Skip** leaves settings open to anyone on your Wi-Fi.)*
+6. Tap **Connect**. Once connected, the page displays your monitor's local addresses — for example `http://192.168.0.42/` and `http://stuffymeter-a1b2c3.local/` — plus a direct link to **Settings** for night mode and Telegram alerts.
+7. Switch your phone back to your home Wi-Fi and open that address (or scan the monitor's **Dashboard QR Code** page, or visit **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** to find it automatically).
 
 ![Phone Wi-Fi setup page](img/user_guide/web-setup-portal-en.png)
 
 The temporary `StuffyMeter-xxxxxx` hotspot closes automatically one minute after connecting.
 
-> **Moving to another Wi-Fi later:** hold the **BOOT** button for **3 seconds** and release it to reopen the Wi-Fi setup hotspot.
+> **Moving to another Wi-Fi later:** hold the **MODE** button for **3 seconds** and release it to reopen the Wi-Fi setup hotspot.
 
 ---
 
 ## 4. Find your monitor & use the web dashboard
 
-### Option A — Automatic discovery (recommended)
+### Option A — Scan the on-device Dashboard QR code (fastest on a phone)
+
+Short-press **MODE** on your Stuffy Meter until the **Dashboard** QR code page appears (right after **Device info**), then scan it with your phone camera. The QR code encodes `http://<current-IP>/`, opening the live web dashboard directly on iOS and Android without relying on `.local` mDNS.
+
+![On-device Dashboard QR code screen on Stuffy Meter](img/user_guide/tft-qr-en.png)
+
+### Option B — Automatic discovery (great for multiple monitors)
 
 Open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** on any phone, tablet, or computer connected to the same Wi-Fi, then click **Scan Network** (allow Local Network Access if your browser prompts). It automatically discovers all Stuffy Meter devices on your LAN, shows live readings, lets you blink a monitor's LED to identify it, and opens its dashboard with one tap — you can even install it to your home screen as an app.
 
 ![Stuffy Meter automatic discovery at cmwang.dev/stuffy-meter/discovery/](img/user_guide/web-finder-en.png)
 
-### Option B — Direct address
+### Option C — Direct address
 
-Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in any browser on your Wi-Fi. You can always check both addresses on the monitor's **Device info** screen (short-press **BOOT** until it appears).
+Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in any browser on your Wi-Fi. You can always check both addresses on the monitor's **Device info** or **Dashboard** QR code screens.
 
 ### Understanding your readings
 
@@ -150,11 +157,11 @@ Open the **Settings** tab (log in as user **`admin`** with your admin password).
 | **Language** | Display language (`English` or `繁體中文`) for the monitor screen, Telegram notifications, and web dashboard default. |
 | **Time zone** | Time zone string for the on-screen clock, night mode, and nightly updates (default `CST-8` for Taiwan / UTC+8; copy yours from the table below). |
 | **Active brightness / Dim after idle** | Adjust screen brightness (5–100 %) and optionally dim or turn off the screen after inactivity. |
-| **Night mode** | Automatically dim or turn off the screen during sleeping hours (e.g. `22` to `7` at `0 %`); pressing **BOOT** wakes the screen for 30 seconds. |
+| **Night mode** | Automatically dim or turn off the screen during sleeping hours (e.g. `22` to `7` at `0 %`); pressing **MODE** wakes the screen for 30 seconds. |
 | **Auto-cycle pages** | Automatically rotate through the readings and trend chart screens every N seconds (`0` = stay on main screen). |
 | **Use Fahrenheit (°F)** | Switch temperature display between °C and °F. |
 | **CO₂ / VOC alert thresholds** | Customize when air quality changes from *Good* -> *Moderate* -> *Poor* -> *Bad* (defaults: CO₂ 800 / 1200 / 1600 ppm; VOC 150 / 250 / 400). |
-| **Battery brightness / Screen off on battery** | *(Battery edition)* Lower brightness or keep the screen off during power cuts to maximize battery runtime (pressing **BOOT** wakes it for 30 s). |
+| **Battery brightness / Screen off on battery** | *(Battery edition)* Lower brightness or keep the screen off during power cuts to maximize battery runtime (pressing **MODE** wakes it for 30 s). |
 
 **Common time zone strings (copy & paste into *Time zone*):**
 
@@ -281,13 +288,13 @@ Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus met
 
 | Action | Result |
 | --- | --- |
-| **Short press** `BOOT` | Switch to next screen page (or wake screen if dimmed/off) |
-| **Double press** `BOOT` | Jump back to main readings page |
-| **Hold 3 s, then release** `BOOT` | Open Wi-Fi setup hotspot (`StuffyMeter-xxxxxx`) |
-| **Hold 10 s** `BOOT` | Factory reset (countdown shown on screen; release early to cancel) |
-| **Press `RST` pinhole** | Hardware restart (use a paper clip) |
+| **Short press** `MODE` | Switch to next screen page (or wake screen if dimmed/off) |
+| **Double press** `MODE` | Jump back to main readings page |
+| **Hold 3 s, then release** `MODE` | Open Wi-Fi setup hotspot (`StuffyMeter-xxxxxx`) |
+| **Hold 10 s** `MODE` | Factory reset (countdown shown on screen; release early to cancel) |
+| **Press `↻` pinhole** | Hardware restart (use a paper clip) |
 
-**Screen pages (short-press `BOOT` to cycle):** Main dashboard -> CO₂ (1 h) -> CO₂ (24 h) -> Temperature & Humidity (24 h) -> VOC index (24 h) -> Device info (IP, hostname, Wi-Fi, firmware). Returns to the main screen after 1 minute of inactivity.
+**Screen pages (short-press `MODE` to cycle; labeled `BOOT` on earlier enclosures):** Main dashboard -> CO₂ (1 h) -> CO₂ (24 h) -> Temperature & Humidity (24 h) -> VOC index (24 h) -> Device info (IP, hostname, Wi-Fi, firmware) -> Dashboard QR code (`http://<ip>/`). Returns to the main screen after 1 minute of inactivity *(auto-cycle skips the QR page to stay on readings and info)*.
 
 ### Status LED
 
@@ -305,10 +312,10 @@ Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus met
 
 | Problem | Solution |
 | --- | --- |
-| **Cannot join Wi-Fi** | Confirm your network is **2.4 GHz** (not 5 GHz-only) and double-check the password. Hold **BOOT** for 3 seconds to reopen Wi-Fi setup. |
-| **Cannot find the monitor / `.local` does not open** | Open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** and click **Scan Network** to discover it automatically, or short-press **BOOT** to view the **Device info** screen and open its IP address (e.g. `http://192.168.0.42/`) directly. |
-| **Forgot admin password** | Hold **BOOT** for **10 seconds** to factory reset, then reconnect via the Wi-Fi setup hotspot. |
+| **Cannot join Wi-Fi** | Confirm your network is **2.4 GHz** (not 5 GHz-only) and double-check the password. Hold **MODE** for 3 seconds to reopen Wi-Fi setup. |
+| **Cannot find the monitor / `.local` does not open** | Short-press **MODE** until the **Dashboard** QR code page appears and scan it with your phone camera (opens `http://<ip>/` directly without mDNS), or open **[cmwang.dev/stuffy-meter/discovery/](https://cmwang.dev/stuffy-meter/discovery/)** and click **Scan Network**. |
+| **Forgot admin password** | Hold **MODE** for **10 seconds** to factory reset, then reconnect via the Wi-Fi setup hotspot. |
 | **Temperature reads slightly high** | Allow 1–2 hours of warm-up with the case closed, then calibrate under **Device > Temperature calibration**. |
 | **Battery edition won't turn on with a new cell** | Plug in USB-C once with the switch at **BAT ON** to wake the battery protection circuit. |
 | **Battery edition screen goes black after a long outage** | The battery reached its safe cutoff level; it restarts automatically once USB power returns. |
-| **Screen stays black after plugging in** | Make sure the **BOOT** button is not stuck pressed while plugging in USB-C, then unplug and replug. |
+| **Screen stays black after plugging in** | Make sure the **MODE** button is not stuck pressed while plugging in USB-C, then unplug and replug. |

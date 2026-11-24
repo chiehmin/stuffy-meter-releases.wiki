@@ -79,7 +79,8 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
   OTA, logs), **setup** (admin, but open for clients on the setup access
   point while the Wi-Fi setup portal is active, or while no Wi-Fi is
   configured yet; never for LAN clients while auth is on).
-- `POST /api/wifi` may also carry `"admin_pass"` and an optional boolean `"telemetry"`
+- `POST /api/wifi` may also carry `"admin_pass"`, an optional boolean `"telemetry"`,
+  and optional first-time onboarding strings `"lang"`, `"tz"`, and `"device_name"`
   (stored in the same update as the Wi-Fi credentials; `400` and nothing stored if a value is invalid).
   `"admin_pass"` is taken only while no admin password is set, or with admin
   credentials; otherwise the answer is `403`, so the open setup portal of a
@@ -123,7 +124,7 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | PUT | `/api/device-name-glyph` | admin | aq_web | raw `AQG1` alpha bitmap (`application/octet-stream`, <= 972 bytes) for displaying `device_name` on the TFT status bar |
 | DELETE | `/api/device-name-glyph` | admin | aq_web | clear any stored `device_name` glyph bitmap |
 | GET | `/api/wifi/scan` | setup | aq_web | `{"networks":[{"ssid","rssi","channel","secure"}]}`, strongest first; `501` without Wi-Fi (QEMU) |
-| POST | `/api/wifi` | setup | aq_web | `{"ssid","password"}` - store and connect; optional `"admin_pass"` (see above) |
+| POST | `/api/wifi` | setup | aq_web | `{"ssid","password"}` - store and connect; optional `"admin_pass"`, `"lang"`, `"tz"`, `"device_name"`, `"telemetry"` (see above) |
 | POST | `/api/portal` | admin | aq_web | `{"enable": true}` - open/close the setup portal; `501` without Wi-Fi |
 | POST | `/api/identify` | public | aq_web | `{"seconds": 10}` (1..600, default 10) - blink LED + flash screen |
 | POST | `/api/reboot` | admin | aq_web | reboot after 1 s |
