@@ -131,11 +131,13 @@ Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in 
 
 | Tab | What you can do |
 | --- | --- |
-| **Dashboard** | Live CO₂, temperature, humidity, VOC index, dew point, air-quality rating, and interactive **1 hour**, **24 hours**, and **7 days** charts |
+| **Dashboard** | Live CO₂, temperature, humidity, VOC index, dew point, air-quality rating, **Insights** (ventilation trend, comfort & mold risk, 7-day CO₂ summary with daily breakdown), and interactive **1 hour**, **24 hours**, and **7 days** charts |
 | **Settings** | Customize name, language, time zone, brightness, night mode, thresholds, Telegram alerts, MQTT, and updates |
 | **Device** | View sensor/network health, run sensor self-tests, and calibrate **temperature** and **CO₂** |
 | **Firmware** | Check for updates, install over Wi-Fi, or adjust the automatic nightly update window |
 | **Logs** | Live diagnostic log viewer |
+
+![Dashboard Insights showing rising CO₂ ETA, mold risk warning, and expanded 7-day daily breakdown](img/user_guide/web-insights-en.png)
 
 ### Install as an app on your phone (PWA)
 
