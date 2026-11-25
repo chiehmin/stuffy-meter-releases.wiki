@@ -240,7 +240,7 @@ All Wi-Fi credentials, room name, calibration, and settings are preserved across
 
 ### Privacy & anonymous diagnostics
 
-To help spot firmware crashes, sensor faults, and OTA rollbacks early, Stuffy Meter sends a brief anonymous health ping once a day (plus a structured crash summary if the firmware ever reboots abnormally) via Google Analytics 4 Measurement Protocol (`non_personalized_ads: true`).
+To help spot firmware crashes, sensor faults, and OTA rollbacks early — and understand which features are used — Stuffy Meter sends a brief anonymous health and feature-usage summary once a day (plus a structured crash summary if the firmware ever reboots abnormally) via Google Analytics 4 Measurement Protocol (`non_personalized_ads: true`).
 
 - **Zero personal data:** no Wi-Fi SSID, hostname, room name, raw MAC address, or air-quality readings (CO₂, temperature, humidity, VOC) are ever sent. Devices are identified only by a one-way hashed anonymous ID.
 - **Easy opt-out:** uncheck **Send anonymous health & crash telemetry** during Wi-Fi setup, or turn off **Anonymous telemetry** anytime under **Settings → System**.
