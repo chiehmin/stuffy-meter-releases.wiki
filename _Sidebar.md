@@ -27,5 +27,6 @@
 
 - [Official Product Page (cmwang.dev)](https://cmwang.dev/stuffy-meter)
 - [Find My Monitor (cmwang.dev)](https://cmwang.dev/stuffy-meter/discovery/)
+- [USB-C Web Flasher (cmwang.dev)](https://cmwang.dev/stuffy-meter/flash/)
 - [Home Assistant (HACS)](https://github.com/chiehmin/ha-stuffy-meter)
 - [Latest Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest)

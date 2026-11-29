@@ -235,6 +235,7 @@ Your Stuffy Meter updates itself over Wi-Fi — no USB cable is needed.
 - **Automatic updates (on by default):** the monitor checks GitHub for new releases and installs updates automatically at night (default **02:00–05:00** local time; Battery edition updates only while on USB power). If a new version ever fails health checks, the monitor **automatically rolls back** to the previous working version.
 - **Update immediately:** open the **Firmware** tab, click **Check now**, and if an update is available click **Update now**.
 - **Manual file upload:** download the `.bin` matching your board (`board3.2.bin` for USB edition or `board4.1.bin` for Battery edition — *not* `_factory.bin`) from [Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest) and upload it under **Firmware > Upload firmware**.
+- **USB-C browser reinstall / recovery:** if you ever need to reinstall firmware over USB-C (for example on a blank or unbootable board), open **[cmwang.dev/stuffy-meter/flash/](https://cmwang.dev/stuffy-meter/flash/)** in Chrome or Edge on macOS, Windows, or Linux — no software installation required.
 
 All Wi-Fi credentials, room name, calibration, and settings are preserved across updates.
 
@@ -321,3 +322,4 @@ Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus met
 | **Battery edition won't turn on with a new cell** | Plug in USB-C once with the switch at **BAT ON** to wake the battery protection circuit. |
 | **Battery edition screen goes black after a long outage** | The battery reached its safe cutoff level; it restarts automatically once USB power returns. |
 | **Screen stays black after plugging in** | Make sure the **MODE** button is not stuck pressed while plugging in USB-C, then unplug and replug. |
+| **Need to reinstall or recover firmware over USB-C** | Connect a USB-C data cable to a computer running Chrome or Edge, open **[cmwang.dev/stuffy-meter/flash/](https://cmwang.dev/stuffy-meter/flash/)**, choose your edition (USB or Battery), and click **Flash Firmware**. Hold **MODE** while plugging in USB-C if the board is unresponsive. |
