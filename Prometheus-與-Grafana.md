@@ -26,10 +26,10 @@
 
 ## 步驟一：下載並解壓縮監控套件
 
-前往 [GitHub 最新版本頁面](https://github.com/chiehmin/stuffy-meter-releases/releases/latest) 下載 **`stuffy_meter_monitoring_v2.0.3.tar.gz`**（內含 `docker-compose.yml`、`.env.example`、`prometheus/prometheus.yml`、預先設定好的 Grafana 儀表板與告警規則、mDNS 探索服務與 `stack.sh`）：
+前往 [GitHub 最新版本頁面](https://github.com/chiehmin/stuffy-meter-releases/releases/latest) 下載 **`stuffy_meter_monitoring_v2.0.4.tar.gz`**（內含 `docker-compose.yml`、`.env.example`、`prometheus/prometheus.yml`、預先設定好的 Grafana 儀表板與告警規則、mDNS 探索服務與 `stack.sh`）：
 
 ```sh
-tar -xzf stuffy_meter_monitoring_v2.0.3.tar.gz
+tar -xzf stuffy_meter_monitoring_v2.0.4.tar.gz
 cd stuffy-meter-monitoring
 ```
 
@@ -130,7 +130,7 @@ scd41_co2_ppm
 sgp40_voc_index
 scd41_temperature_celsius
 
-# 空氣品質等級（1=良好、2=普通、3=偏高、4=不佳）
+# 空氣品質等級（1=良好、2=普通、3=不佳、4=差）
 stuffymeter_air_quality_level{source="overall"}
 
 # 電池版（4.1）：電池電量與過去 24 小時停電統計

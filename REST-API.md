@@ -1,8 +1,6 @@
 # REST API
 
-This is the contract between the firmware, the web dashboard (`web/`), the
-host tools (`tools/aqtool.py`, `aq`) and your home automation. Field names
-are identical everywhere (REST, MQTT, console `status`).
+This is the local HTTP JSON contract between the firmware, the built-in web dashboard, and your home automation. Field names are identical across REST and MQTT.
 
 ## Quick `curl` Examples
 
@@ -43,7 +41,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
      -d '{"bl_bright": 35, "co2_t3": 1500}' "$HOST/api/config"
 ```
 
-### Identify, calibrate, and test Telegram
+### Identify, calibrate, and test alerts
 
 ```sh
 # Blink LED and flash screen for 10 s (public)
@@ -68,7 +66,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.3.0_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.3.2_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -129,11 +127,11 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | GET | `/api/wifi/scan` | setup | aq_web | `{"networks":[{"ssid","rssi","channel","secure"}]}`, strongest first; `501` without Wi-Fi (QEMU) |
 | POST | `/api/wifi` | setup | aq_web | `{"ssid","password"}` - store and connect; optional `"admin_pass"`, `"lang"`, `"tz"`, `"device_name"`, `"telemetry"` (see above) |
 | POST | `/api/portal` | admin | aq_web | `{"enable": true}` - open/close the setup portal; `501` without Wi-Fi |
-| POST | `/api/identify` | public | aq_web | `{"seconds": 10}` (1..600, default 10) - blink LED + flash screen |
+| POST | `/api/identify` | public | aq_web | `{"seconds": 10}` (0..300, default 10; `0` stops active identify) - blink LED + flash screen |
 | POST | `/api/reboot` | admin | aq_web | reboot after 1 s |
 | POST | `/api/factory-reset` | admin | aq_web | erase settings + history, reboot |
-| POST | `/api/calibrate/co2` | admin | aq_web | `{"ppm": 420}` -> `{"ok":true,"correction_ppm":-12}` |
-| POST | `/api/calibrate/temperature` | admin | aq_web | `{"reference_c": 23.4}` -> `{"ok":true,"temp_offset_c":5.1}` |
+| POST | `/api/calibrate/co2` | admin | aq_web | `{"ppm": 420}` (350..5000) -> `{"ok":true,"correction_ppm":-12}` |
+| POST | `/api/calibrate/temperature` | admin | aq_web | `{"reference_c": 23.4}` (-10..50 °C on REST; -10..60 °C on MQTT/console) -> `{"ok":true,"temp_offset_c":5.1}` |
 | POST | `/api/sensors/selftest` | admin | aq_web | ~11 s -> `{"ok":true,"scd41":true,"sgp40":true}` |
 | POST | `/api/sensors/power-cycle` | admin | aq_web | power-cycle the sensor rail |
 | POST | `/api/telegram/test` | admin | aq_telemetry | send a test Telegram notification using the saved `tg_*` settings |
@@ -147,45 +145,8 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | POST | `/api/ota/check` | admin | aq_ota | `{"install": false}` -> `{"ok":true,"current","available","update","installing"}`; installs only with `"install": true` (any time of day) |
 | POST | `/api/ota/confirm` | admin | aq_ota | confirm the running image now |
 | POST | `/api/ota/rollback` | admin | aq_ota | reboot into the previous image |
-| GET | `/api/coredump` | admin | aq_ota | last crash dump (raw core dump partition data, `application/octet-stream`; decode with `esp-coredump --core-format raw`, see OTA.md), 404 if none |
+| GET | `/api/coredump` | admin | aq_ota | last crash dump (raw core dump partition data, `application/octet-stream`), 404 if none |
 | DELETE | `/api/coredump` | admin | aq_ota | erase it |
-| GET | `/api/sim` | public | aq_web | QEMU builds only: simulator overrides and model state, see below |
-| POST | `/api/sim` | admin | aq_web | QEMU builds only: `{"co2": 2500, "fault": "scd41", "voc": null, "reset": true}` |
-
-### `GET` / `POST /api/sim` (simulated sensors, QEMU builds)
-
-Only in builds with `CONFIG_AQ_SENSORS_SIMULATE` (the QEMU flavour); `404`
-on real boards. `GET` returns the pinned values (`null` = the room model
-decides) and the model state:
-
-```json
-{"co2": 2500, "temp": null, "rh": null, "voc": null, "occupied": null,
- "fault": "none", "speed": 1, "model": {"occupied": true, "seconds": 734}}
-```
-
-`POST` applies all keys as one change (a `400` with the reason changes
-nothing) and answers like `GET`:
-
-| Key | Values | Effect |
-| --- | --- | --- |
-| `co2` | 400..10000 | CO2 in ppm, exact (no noise) |
-| `temp` | -10..50 | room temperature in C (reads back exactly with the default `temp_offset`) |
-| `rh` | 0..100 | room humidity in % |
-| `voc` | 1..500 | VOC index (after the 46 s warm-up) |
-| `occupied` | `true` / `false` | people in the room: CO2 rises to ~1900 ppm or decays to ~430 ppm |
-| `fault` | `none`, `scd41`, `sgp40`, `both` | the sensor stops answering and goes through the recovery ladder |
-| `speed` | 1..60 | model seconds per real second (faster occupancy cycles and drift) |
-| `vbat` | 0 or 2.0..4.4 | board 4.x QEMU builds: battery voltage in volts (0 = no cell, `auto` = 4.05) |
-| `usb` | `on` / `off` | board 4.x QEMU builds: USB power present (`auto` = on) |
-| `clock` | unix seconds, or `null` | the wall clock runs on from that time (to test the nightly update window); `null` = the real clock again; gone after a restart |
-| `reset` | `true` | clear every override first |
-
-`null` or `"auto"` hands a value back to the model; CO2 and VOC then
-continue from the pinned level. Numbers may also be sent as strings. On board
-4.x QEMU builds `GET` also returns `vbat` and `usb` (the simulated battery
-behind the power service, which also simulates the low-battery shutdown: no
-deep sleep, a restart noted `low_battery` once `usb` is on again). `GET`
-returns `clock` (the simulated time, `null` when the real clock runs).
 
 While the setup portal is active, any other GET that arrives over the setup
 access point (and the OS captive-portal probes `/generate_204`,
@@ -296,7 +257,7 @@ Slot `state`: `empty` (no valid app image), or the bootloader state
 `new|pending_verify|valid|invalid|aborted|undefined`. `boot` is the slot the
 next reset will start.
 
-`auto` describes the automatic updates (OTA.md, "Automatic updates"):
+`auto` describes the automatic updates (automatic nightly updates):
 
 | Field | Meaning |
 | --- | --- |
@@ -315,8 +276,8 @@ next reset will start.
 
 ### `POST /api/ota`
 
-Body: the raw application image (`build/stuffymeter.bin` on board 3.2,
-`build-4.1/stuffymeter_hw4.bin` on board 4.1), `Content-Type:
+Body: the raw application image (`stuffy_meter_fw<version>_board3.2.bin` on board 3.2,
+`stuffy_meter_fw<version>_board4.1.bin` on board 4.1), `Content-Type:
 application/octet-stream`, optional header `X-OTA-SHA256: <64 hex>` of the
 whole body. The image is checked as it streams in (magic, ESP32-C3 chip id,
 project `stuffymeter` on 3.2 or `stuffymeter_hw4` on 4.1) and written to the
@@ -330,15 +291,15 @@ inactive slot. Replies:
   running, `413` larger than the slot, `500` flash error - all with the error
   JSON.
 
-### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
+### OTA manifest (setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.3.0", "url": "hw3.2/stuffymeter-2.3.0.bin",
+{"project": "stuffymeter", "version": "2.3.2", "url": "hw3.2/stuffymeter-2.3.2.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.3.0", "url": "hw3.2/stuffymeter-2.3.0.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.3.2", "url": "hw3.2/stuffymeter-2.3.2.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.3.0", "url": "hw4.1/stuffymeter_hw4-2.3.0.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.3.2", "url": "hw4.1/stuffymeter_hw4-2.3.2.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
@@ -382,10 +343,12 @@ transport errors or HTTP 5xx/429.
   `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}` placeholders.
 - **POST payload templates (`wh_alert_body`, `wh_clear_body`):** Empty sends the
   default structured JSON (`event`, `device`, `device_id`, `level`, `co2_ppm`,
-  `voc_index`, `temperature_c`, `humidity_rh`, optional `battery_pct`/`on_battery`,
-  `message`). Templates starting with `{` or `[` set `Content-Type: application/json`
-  and automatically JSON-escape string placeholders (`{event}`, `{device}`,
-  `{device_id}`, `{level}`, `{message}`); other templates set
+  `voc_index`, `temperature_c`, `humidity_rh`, optional `co2_thresh`/`voc_thresh`
+  when positive, optional `battery_pct`/`on_battery`, `message`). Templates
+  starting with a JSON object or array (`{"..."`, `{}`, or `[...]`) set
+  `Content-Type: application/json` and automatically JSON-escape string
+  placeholders (`{event}`, `{device}`, `{device_id}`, `{level}`, `{message}`);
+  other templates (including bare `{message}`) set
   `Content-Type: text/plain; charset=utf-8`. If `wh_clear_body` is empty on
   recovery, `wh_alert_body` is reused.
 - **Authorization header (`wh_auth`, secret):** Sent verbatim as the

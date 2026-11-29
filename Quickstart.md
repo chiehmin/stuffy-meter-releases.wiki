@@ -131,9 +131,9 @@ Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in 
 
 | Tab | What you can do |
 | --- | --- |
-| **Dashboard** | Live CO₂, temperature, humidity, VOC index, dew point, air-quality rating, **Insights** (CO₂ + VOC ventilation guidance, comfort & mold risk, 7-day CO₂ & VOC summary with daily breakdown), and interactive **1 hour**, **24 hours**, and **7 days** charts |
-| **Settings** | Customize name, language, time zone, brightness, night mode, thresholds, Telegram alerts, MQTT, and updates |
-| **Device** | View sensor/network health, run sensor self-tests, and calibrate **temperature** and **CO₂** |
+| **Dashboard** | Live CO₂, temperature, humidity, VOC index, dew point, air-quality rating, **Insights** (CO₂ + VOC ventilation guidance, comfort & mold risk, 7-day CO₂ & VOC summary with daily breakdown), interactive **1 hour**, **24 hours**, and **7 days** charts, and 1-click **CSV** history export |
+| **Settings** | Customize name, language, time zone, brightness, night mode, thresholds, Telegram alerts, HTTP Webhooks, MQTT, and updates |
+| **Device** | View sensor/network health and regulatory E-Label, run sensor self-tests, and calibrate **temperature** and **CO₂** |
 | **Firmware** | Check for updates, install over Wi-Fi, or adjust the automatic nightly update window |
 | **Logs** | Live diagnostic log viewer |
 
@@ -158,7 +158,7 @@ Open the **Settings** tab (log in as user **`admin`** with your admin password).
 | **Device name** | Friendly room name (e.g. `Living Room` or `客廳`). Shown in the web dashboard, the monitor's TFT status bar, Telegram alerts, and Home Assistant. |
 | **Language** | Display language (`English` or `繁體中文`) for the monitor screen, Telegram notifications, and web dashboard default. |
 | **Time zone** | Time zone string for the on-screen clock, night mode, and nightly updates (default `CST-8` for Taiwan / UTC+8; copy yours from the table below). |
-| **Active brightness / Dim after idle** | Adjust screen brightness (5–100 %) and optionally dim or turn off the screen after inactivity. |
+| **Screen brightness / Dim after idle** | Adjust screen brightness (5–100 %) and optionally dim or turn off the screen after inactivity. |
 | **Night mode** | Automatically dim or turn off the screen during sleeping hours (e.g. `22` to `7` at `0 %`); pressing **MODE** wakes the screen for 30 seconds. |
 | **Auto-cycle pages** | Automatically rotate through the readings and trend chart screens every N seconds (`0` = stay on main screen). |
 | **Use Fahrenheit (°F)** | Switch temperature display between °C and °F. |
@@ -213,7 +213,7 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
    - Turn on **Enable Telegram alerts**.
    - Paste your **Bot token** and **Chat ID**.
    - Optionally set custom **CO₂ / VOC alert thresholds** (`0` uses your main *Bad* threshold) and **Alert cooldown** (default 60 minutes).
-   - Optionally enable **Bot /status command** so you can send `/status` to your bot anytime to get live readings.
+   - Optionally enable **Enable /status command** so you can send `/status` to your bot anytime to get live readings.
 5. Click **Save**, then click **Send test message** to verify delivery.
 
 **Settings:**
@@ -230,8 +230,9 @@ For more details, see [[Telegram Alerts|Telegram-Alerts]].
 
 Go to **Settings > HTTP Webhook**, turn on **Enable HTTP webhook**, choose **HTTP method** (`POST` or `GET`), fill in **Alert URL** (and optionally **Alert payload**, **Recovery URL**, **Recovery payload**, and **Authorization header**), click **Save**, then click **Test alert** or **Test recovery**.
 
-Supported template placeholders (usable in `POST` payloads and URLs):
-`{event}` (`alert`/`recovery`/`test`), `{device}`, `{device_id}`, `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}`, `{message}` *(localized full summary; automatically JSON-escaped when your payload starts with `{` or `[`)*.
+Supported template placeholders:
+- **URLs (`GET` & `POST`):** `{event}` (`alert`/`recovery`/`test`), `{device_id}`, `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}`.
+- **POST payloads (`Alert payload` / `Recovery payload`):** all URL placeholders plus `{device}` and `{message}` *(localized full summary; automatically JSON-escaped with `Content-Type: application/json` when the payload starts with a JSON object or array such as `{"..."}` or `[...]`, otherwise sent as `text/plain; charset=utf-8`)*.
 
 Leave **Alert payload** empty on `POST` to send the default structured JSON (`event`, `device`, `device_id`, `level`, `co2_ppm`, `voc_index`, `temperature_c`, `humidity_rh`, `message`). Leave **Recovery payload** empty to reuse **Alert payload** on recovery.
 
@@ -336,11 +337,11 @@ Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus met
 | --- | --- |
 | **Short press** `MODE` | Switch to next screen page (or wake screen if dimmed/off) |
 | **Double press** `MODE` | Jump back to main readings page |
-| **Hold 3 s, then release** `MODE` | Open Wi-Fi setup hotspot (`StuffyMeter-xxxxxx`) |
+| **Hold 3 s, then release** `MODE` | Open or close the Wi-Fi setup hotspot (`StuffyMeter-xxxxxx`) |
 | **Hold 10 s** `MODE` | Factory reset (countdown shown on screen; release early to cancel) |
 | **Press `↻` pinhole** | Hardware restart (use a paper clip) |
 
-**Screen pages (short-press `MODE` to cycle; labeled `BOOT` on earlier enclosures):** Main dashboard -> CO₂ (1 h) -> CO₂ (24 h) -> Temperature & Humidity (24 h) -> VOC index (24 h) -> Device info (IP, hostname, Wi-Fi, firmware) -> Dashboard QR code (`http://<ip>/`). Returns to the main screen after 1 minute of inactivity *(auto-cycle skips the QR page to stay on readings and info)*.
+**Screen pages (short-press `MODE` to cycle; labeled `BOOT` on earlier enclosures):** Main dashboard -> CO₂ (1 h) -> CO₂ (24 h) -> Temperature & Humidity (24 h) -> VOC index (24 h) -> Device info (IP, hostname, Wi-Fi, firmware) -> Dashboard QR code (`http://<ip>/`). Returns to the main screen after 1 minute of inactivity *(auto-cycle skips the QR page to stay on readings and info)*. To view the **Regulatory E-Label** on-screen, short-press `MODE` to **Device info** and double-press `MODE` (or view it under **Device > Regulatory & Compliance** in the web dashboard).
 
 ### Status LED
 

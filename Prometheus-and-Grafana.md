@@ -26,10 +26,10 @@ Run your own self-hosted **Prometheus + Grafana** stack on any machine with Dock
 
 ## Step 1: Download & Extract the Stack
 
-Download **`stuffy_meter_monitoring_v2.0.3.tar.gz`** from the [Latest Release](https://github.com/chiehmin/stuffy-meter-releases/releases/latest) (it contains `docker-compose.yml`, `.env.example`, `prometheus/prometheus.yml`, pre-provisioned Grafana dashboards and alert rules, mDNS discovery, and `stack.sh`):
+Download **`stuffy_meter_monitoring_v2.0.4.tar.gz`** from the [Latest Release](https://github.com/chiehmin/stuffy-meter-releases/releases/latest) (it contains `docker-compose.yml`, `.env.example`, `prometheus/prometheus.yml`, pre-provisioned Grafana dashboards and alert rules, mDNS discovery, and `stack.sh`):
 
 ```sh
-tar -xzf stuffy_meter_monitoring_v2.0.3.tar.gz
+tar -xzf stuffy_meter_monitoring_v2.0.4.tar.gz
 cd stuffy-meter-monitoring
 ```
 

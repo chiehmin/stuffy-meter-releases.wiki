@@ -15,7 +15,7 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
    - Turn on **Enable Telegram alerts**.
    - Paste your **Bot token** and **Chat ID**.
    - Optionally customize **CO₂ alert threshold**, **VOC alert threshold** (`0` uses your main *Bad* threshold), and **Alert cooldown** (minimum minutes between repeated alerts; default `60`).
-   - Optionally turn on **Bot /status command** if you want to send `/status` in Telegram anytime to check live readings.
+   - Optionally turn on **Enable /status command** if you want to send `/status` in Telegram anytime to check live readings.
 5. **Save & test:** click **Save**, then click **Send test message**.
 
 ![Telegram alert settings](img/user_guide/web-telegram-en.png)
