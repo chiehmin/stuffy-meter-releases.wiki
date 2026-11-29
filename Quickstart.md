@@ -25,7 +25,7 @@ Steps marked **Battery edition** apply only to the Battery edition.
 4. [Find your monitor & use the web dashboard](#4-find-your-monitor--use-the-web-dashboard)
 5. [Recommended settings](#5-recommended-settings)
 6. [Calibration](#6-calibration)
-7. [Telegram push alerts & `/status` bot](#7-telegram-push-alerts--status-bot)
+7. [Push alerts, webhooks & automatic ventilation](#7-push-alerts-webhooks--automatic-ventilation)
 8. [Firmware updates (Over Wi-Fi)](#8-firmware-updates-over-wi-fi)
 9. [Home Assistant & smart home integrations (optional)](#9-home-assistant--smart-home-integrations-optional)
 10. [Button, LED & screen guide](#10-button-led--screen-guide)
@@ -200,9 +200,11 @@ The electronics and backlight warm the enclosure slightly, which the monitor com
 
 ---
 
-## 7. Telegram push alerts & `/status` bot
+## 7. Push alerts, webhooks & automatic ventilation
 
-Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold, plus recovery notifications when the air clears — directly from the monitor, with no extra server required.
+Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold, plus recovery notifications when the air clears — directly from the monitor over Wi-Fi, with no hub or subscription required. You can also trigger local smart plugs and relays (Shelly, Tasmota, ESPHome, or Home Assistant webhooks) to turn on a fan or air purifier automatically and turn it off once the air recovers.
+
+### 7.1 Telegram push alerts & `/status` bot
 
 1. Open Telegram, message **`@BotFather`**, send `/newbot`, follow the prompts, and copy your **Bot token** (looks like `123456789:AAH...`).
 2. Open your new bot in Telegram and tap **Start** (or add it to a family group).
@@ -223,6 +225,47 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
 ![Example Stuffy Meter Telegram air-quality alert notification](img/user_guide/telegram-alert-en.png)
 
 For more details, see [[Telegram Alerts|Telegram-Alerts]].
+
+### 7.2 Generic HTTP Webhook (LINE, ntfy, Discord, Slack, Pushover, IFTTT / n8n)
+
+Go to **Settings > HTTP Webhook**, turn on **Enable HTTP webhook**, choose **HTTP method** (`POST` or `GET`), fill in **Alert URL** (and optionally **Alert payload**, **Recovery URL**, **Recovery payload**, and **Authorization header**), click **Save**, then click **Test alert** or **Test recovery**.
+
+Supported template placeholders (usable in `POST` payloads and URLs):
+`{event}` (`alert`/`recovery`/`test`), `{device}`, `{device_id}`, `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}`, `{message}` *(localized full summary; automatically JSON-escaped when your payload starts with `{` or `[`)*.
+
+Leave **Alert payload** empty on `POST` to send the default structured JSON (`event`, `device`, `device_id`, `level`, `co2_ppm`, `voc_index`, `temperature_c`, `humidity_rh`, `message`). Leave **Recovery payload** empty to reuse **Alert payload** on recovery.
+
+| Service | Method | Alert URL *(paste same into Recovery URL for recovery alerts)* | Alert payload (POST) | Authorization header |
+| --- | --- | --- | --- | --- |
+| **LINE Messaging API** | `POST` | `https://api.line.me/v2/bot/message/push` | `{"to":"U...","messages":[{"type":"text","text":"{message}"}]}` | `Bearer <Channel Access Token>` |
+| **ntfy.sh (zero-bot)** | `POST` | `https://ntfy.sh/stuffy-home-9f3a` | `{message}` | *(optional `Bearer <token>`)* |
+| **Discord** | `POST` | `https://discord.com/api/webhooks/<id>/<token>` | `{"content":"{message}"}` | *(empty)* |
+| **Slack** | `POST` | `https://hooks.slack.com/services/T.../B.../XXX` | `{"text":"{message}"}` | *(empty)* |
+| **Pushover** | `POST` | `https://api.pushover.net/1/messages.json` | `{"token":"<APP>","user":"<USER>","message":"{message}"}` | *(empty)* |
+| **IFTTT / Make / n8n** | `POST` | Your webhook URL | *(leave empty for default JSON)* | *(optional)* |
+
+### 7.3 Automatic ventilation (Shelly, Tasmota & Home Assistant)
+
+Use the exact same **Settings > HTTP Webhook** card with distinct **Alert URL** (called when CO₂ or VOC breaches your threshold) and **Recovery URL** (called once air clears below the hysteresis margin — 50 ppm CO₂ / 15 VOC — so fans never flap rapidly):
+
+- **Shelly smart plug / relay (Gen1/Gen2 HTTP):**
+  - **HTTP method:** `GET`
+  - **Alert URL:** `http://192.168.1.50/relay/0?turn=on`
+  - **Recovery URL:** `http://192.168.1.50/relay/0?turn=off`
+- **Shelly Gen2 RPC (`POST`):**
+  - **HTTP method:** `POST`
+  - **Alert URL & Recovery URL:** `http://192.168.1.50/rpc/Switch.Set`
+  - **Alert payload:** `{"id":0,"on":true}` · **Recovery payload:** `{"id":0,"on":false}`
+- **Tasmota smart plug:**
+  - **HTTP method:** `GET`
+  - **Alert URL:** `http://192.168.1.51/cm?cmnd=Power%20On`
+  - **Recovery URL:** `http://192.168.1.51/cm?cmnd=Power%20Off`
+- **Home Assistant webhook automation:**
+  - **HTTP method:** `POST` *(leave payload empty to send structured JSON with `event`, `co2_ppm`, `voc_index`, and `device`)*
+  - **Alert URL:** `http://homeassistant.local:8123/api/webhook/stuffy_fan_on`
+  - **Recovery URL:** `http://homeassistant.local:8123/api/webhook/stuffy_fan_off`
+
+> **Tip:** Set **CO₂ alert threshold** in **HTTP Webhook** to `1000` or `1200` ppm if you want your exhaust fan or air purifier to start earlier than the monitor's red `1600` ppm alarm.
 
 ---
 

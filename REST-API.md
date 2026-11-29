@@ -52,6 +52,9 @@ curl -s -X POST -H 'Content-Type: application/json' -d '{"seconds": 10}' "$HOST/
 # Send a test Telegram alert using saved tg_* settings (admin)
 curl -s -u admin:<password> -X POST -H 'Content-Type: application/json' -d '{}' "$HOST/api/telegram/test"
 
+# Send a test outbound HTTP Webhook alert or recovery using saved wh_* settings (admin)
+curl -s -u admin:<password> -X POST -H 'Content-Type: application/json' -d '{"mode": "alert"}' "$HOST/api/webhook/test"
+
 # Forced CO2 recalibration after 3+ min in fresh air (admin)
 curl -s -u admin:<password> -H 'Content-Type: application/json' -d '{"ppm": 420}' "$HOST/api/calibrate/co2"
 ```
@@ -65,7 +68,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.2.1_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.3.0_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -134,6 +137,7 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | POST | `/api/sensors/selftest` | admin | aq_web | ~11 s -> `{"ok":true,"scd41":true,"sgp40":true}` |
 | POST | `/api/sensors/power-cycle` | admin | aq_web | power-cycle the sensor rail |
 | POST | `/api/telegram/test` | admin | aq_telemetry | send a test Telegram notification using the saved `tg_*` settings |
+| POST | `/api/webhook/test` | admin | aq_telemetry | send a test HTTP webhook using saved `wh_*` settings (optional `{"mode":"alert"|"clear"|"test"}`) |
 | DELETE | `/api/history` | admin | aq_web | clear the history |
 | GET | `/api/logs?cursor=N` | admin | aq_web | `{"cursor":M,"truncated":false,"text":"..."}`; start with `cursor=0`, up to ~6 KB per call, repeat with `M` |
 | POST | `/api/log-level` | admin | aq_web | `{"tag":"*","level":"debug"}` |
@@ -329,12 +333,12 @@ inactive slot. Replies:
 ### OTA manifest (`aq release` / `aq serve`, setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.2.1", "url": "hw3.2/stuffymeter-2.2.1.bin",
+{"project": "stuffymeter", "version": "2.3.0", "url": "hw3.2/stuffymeter-2.3.0.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.2.1", "url": "hw3.2/stuffymeter-2.2.1.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.3.0", "url": "hw3.2/stuffymeter-2.3.0.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.2.1", "url": "hw4.1/stuffymeter_hw4-2.2.1.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.3.0", "url": "hw4.1/stuffymeter_hw4-2.3.0.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
@@ -361,3 +365,33 @@ characters) may be up to 4 KB. From an `https://` URL a redirect must lead to
 an absolute `https://` URL (`redirect refused: not an absolute https:// URL`).
 The nightly attempt only installs an entry with a `sha256`; manual installs
 check it when present.
+
+## HTTP Webhooks & local LAN automation
+
+Configured through the `webhook` settings group (`wh_enabled`, `wh_method`,
+`wh_alert_url`, `wh_alert_body`, `wh_clear_url`, `wh_clear_body`, `wh_auth`,
+`wh_co2_ppm`, `wh_voc`, `wh_cooldown`). Shares the same hysteresis (50 ppm CO2 /
+15 VOC index) and cooldown state machine as Telegram alerts, serializes outbound
+HTTPS calls through `aq_tls_lock()`, skips during OTA, scrubs `wh_auth` / URLs /
+bodies via `aq_memzero()`, and uses a 5 s timeout with a single retry on
+transport errors or HTTP 5xx/429.
+
+- **Method & URLs:** Supports `POST` and `GET`. `wh_alert_url` is called on
+  Alert (and repeats every `wh_cooldown` minutes while bad); `wh_clear_url` (if
+  set) is called once on Recovery. URLs support `{event}`, `{device_id}`,
+  `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}` placeholders.
+- **POST payload templates (`wh_alert_body`, `wh_clear_body`):** Empty sends the
+  default structured JSON (`event`, `device`, `device_id`, `level`, `co2_ppm`,
+  `voc_index`, `temperature_c`, `humidity_rh`, optional `battery_pct`/`on_battery`,
+  `message`). Templates starting with `{` or `[` set `Content-Type: application/json`
+  and automatically JSON-escape string placeholders (`{event}`, `{device}`,
+  `{device_id}`, `{level}`, `{message}`); other templates set
+  `Content-Type: text/plain; charset=utf-8`. If `wh_clear_body` is empty on
+  recovery, `wh_alert_body` is reused.
+- **Authorization header (`wh_auth`, secret):** Sent verbatim as the
+  `Authorization` header when non-empty (e.g. `Bearer <token>` for LINE/HA/ntfy
+  or `Basic <base64>`).
+- **Test endpoint:** `POST /api/webhook/test` (admin) accepts `{}` (default
+  `"test"`) or `{"mode":"alert"|"clear"}`. Returns `200 {"ok":true}`, `400` if
+  URL is empty or invalid, `409` if busy or OTA is active, or `502`/`503` with
+  the extracted error on delivery failure.
