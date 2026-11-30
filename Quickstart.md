@@ -222,6 +222,8 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
    - Optionally enable **Enable /status command** so you can send `/status` to your bot anytime to get live readings.
 5. Click **Save**, then click **Send test message** to verify delivery.
 
+> **Tip (Bot avatar):** Want your Telegram bot to display the Stuffy Meter logo? Download [`stuffy_meter_icon_512.png`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon_512.png) (vector [`stuffy_meter_icon.svg`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon.svg) also available), then send `/setuserpic` to **`@BotFather`** and upload it.
+
 **Settings:**
 
 ![Telegram alerts settings card](img/user_guide/web-telegram-en.png)

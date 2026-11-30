@@ -9,6 +9,7 @@
 ## 設定步驟
 
 1. **建立機器人**：開啟 Telegram 搜尋 **`@BotFather`**，傳送 `/newbot`，依指示輸入機器人名稱與帳號，並複製產生的 **機器人 Token**（格式類似 `123456789:AAH...`）。
+   - *選用 — 設定 Stuffy Meter 機器人頭貼*：下載 [`stuffy_meter_icon_512.png`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon_512.png)（另有向量圖 [`stuffy_meter_icon.svg`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon.svg)），並在 **`@BotFather`** 傳送 `/setuserpic` 上傳設定。
 2. **啟用對話**：點開剛建立的機器人並按 **開始（Start）**（或將機器人加入家庭群組）。
 3. **查詢聊天室 ID**：在 Telegram 搜尋 **`@userinfobot`** 即可查看您的數字 Chat ID（公開頻道可直接填 `@頻道名稱`）。
 4. **在監測器網頁輸入設定**：開啟監測器網頁 → **設定 → Telegram 推播通知**：

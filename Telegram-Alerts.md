@@ -9,6 +9,7 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
 ## Step-by-Step Setup
 
 1. **Create a bot:** open Telegram, message **`@BotFather`**, send `/newbot`, choose a name and username, and copy the **Bot token** (e.g. `123456789:AAH...`).
+   - *Optional — set the Stuffy Meter bot avatar:* download [`stuffy_meter_icon_512.png`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon_512.png) (vector [`stuffy_meter_icon.svg`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon.svg) also available), then send `/setuserpic` to **`@BotFather`** and upload it.
 2. **Start a chat with your bot:** open your new bot in Telegram and tap **Start** (or add the bot to a family group).
 3. **Find your Chat ID:** message **`@userinfobot`** in Telegram to see your numeric user ID (or add it to a group / use `@yourchannel` for a public channel).
 4. **Configure your monitor:** open your Stuffy Meter web dashboard -> **Settings > Telegram alerts**:
