@@ -22,17 +22,6 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
 
 > **Tip:** Set **Language** (`繁體中文` or `English`) and **Device name** (e.g. `Living Room` or `客廳`) under **Settings > System** so every Telegram alert clearly names the room in your preferred language.
 
-## How Alerts, Recovery & Anti-Flapping Work
-
-- **Alert trigger (30 s hold):** sends an alert once CO₂ or VOC stays at or above your threshold continuously for **30 seconds**, filtering out brief spikes (such as breathing near the sensor or a passing VOC plume).
-- **Repeat cooldown:** while air stays bad, repeat reminders are rate-limited to your configured **Alert cooldown** (default `60` minutes).
-- **Recovery & percentage hysteresis (3 min hold):** sends one **Air Quality Recovered** message only after readings stay below the percentage hysteresis margin continuously for **3 minutes**:
-  - **CO₂:** `6%` below threshold (capped at `200 ppm`, e.g. `< 1,504 ppm` at the default `1,600 ppm`, or `< 470 ppm` at `500 ppm`).
-  - **VOC:** `10%` below threshold (capped at `50`, e.g. `< 360` at the default `400`, or `< 135` at `150`).
-  - If readings bounce back above the clear limit during the 3-minute window, the recovery timer resets automatically — preventing `Alert → Recovered → Alert` spam when air hovers near the threshold.
-
-> **Why didn't an alert or recovery fire immediately?** This delay is intentional anti-flapping behavior (not a sensor or notification fault): brief dips or spikes around the threshold will not trigger repeated `Alert → Recovered → Alert` notifications.
-
 ## Telegram push notifications
 
 Configured through the `telegram` settings group (`tg_enabled`, `tg_url`,
@@ -40,11 +29,10 @@ Configured through the `telegram` settings group (`tg_enabled`, `tg_url`,
 When `tg_enabled` is on, the monitor sends an HTTPS `POST` to
 `<tg_url>/bot<tg_token>/sendMessage` (or directly to `tg_url` when `tg_token`
 is empty and `tg_url` includes a path for a custom webhook/proxy) whenever CO2
-or VOC stays at or above the configured threshold (`0` falls back to `co2_t3` /
-`voc_t3`) for 30 s. Repeated alerts while air quality remains bad are
-rate-limited to `tg_cooldown` minutes (default 60), and one recovery message is
-sent once readings stay below the percentage hysteresis margin (6 % CO2 capped
-at 200 ppm / 10 % VOC capped at 50) for 3 min. When
+or VOC reaches the configured threshold (`0` falls back to `co2_t3` /
+`voc_t3`). Repeated alerts while air quality remains bad are rate-limited to
+`tg_cooldown` minutes (default 60), and one recovery message is sent once
+readings drop below threshold hysteresis (50 ppm CO2 / 15 VOC index). When
 `tg_cmd` is enabled (off by default to save RAM and power), the monitor
 short-polls `getUpdates` (every 15 s on USB, 30 s on battery, paused during
 OTA) and replies with the current air quality readings whenever `/status` (or

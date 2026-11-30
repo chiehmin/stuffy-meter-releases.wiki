@@ -2,7 +2,7 @@
 
 > **Languages:** **English** | [[繁體中文|首頁]]
 
-Welcome to the **Stuffy Meter** user guide (firmware **v2.4.0**).
+Welcome to the **Stuffy Meter** user guide (firmware **v2.3.3**).
 
 ## Quickstart — Set Up Your Device
 
@@ -24,7 +24,7 @@ Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, rela
 
 ## User Guides
 
-- **[[Quickstart Guide|Quickstart]]** — Power on, Wi-Fi setup on your phone, web dashboard & app install, recommended settings (3 screen styles, optional ambient background, room name, night mode), calibration, Telegram & HTTP Webhook alerts (LINE, Discord, Slack, ntfy, Shelly/Tasmota/HA), Wi-Fi updates, button/LED guide, and troubleshooting.
+- **[[Quickstart Guide|Quickstart]]** — Power on, Wi-Fi setup on your phone, web dashboard & app install, recommended settings, calibration, Telegram & HTTP Webhook alerts (LINE, Discord, Slack, ntfy, Shelly/Tasmota/HA), Wi-Fi updates, button/LED guide, and troubleshooting.
 - **[[Telegram Alerts|Telegram-Alerts]]** — Instant air-quality push notifications and `/status` bot commands.
 - **[[Prometheus & Grafana|Prometheus-and-Grafana]]** — Self-hosted Docker Compose stack (5-year history, pre-built Grafana dashboards, mDNS auto-discovery, alert rules) plus direct `/metrics` scraping & PromQL reference.
 
