@@ -66,7 +66,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.4.2_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.4.3_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -294,12 +294,12 @@ inactive slot. Replies:
 ### OTA manifest (setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.4.2", "url": "hw3.2/stuffymeter-2.4.2.bin",
+{"project": "stuffymeter", "version": "2.4.3", "url": "hw3.2/stuffymeter-2.4.3.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.4.2", "url": "hw3.2/stuffymeter-2.4.2.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.4.3", "url": "hw3.2/stuffymeter-2.4.3.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.4.2", "url": "hw4.1/stuffymeter_hw4-2.4.2.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.4.3", "url": "hw4.1/stuffymeter_hw4-2.4.3.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
@@ -331,12 +331,12 @@ check it when present.
 
 Configured through the `webhook` settings group (`wh_enabled`, `wh_method`,
 `wh_alert_url`, `wh_alert_body`, `wh_clear_url`, `wh_clear_body`, `wh_auth`,
-`wh_co2_ppm`, `wh_voc`, `wh_cooldown`). Shares the same percentage hysteresis
-(6 % CO2 / 10 % VOC), sustained hold timers (30 s alert / 3 min recovery), and
-cooldown state machine as Telegram alerts, serializes outbound
-HTTPS calls through `aq_tls_lock()`, skips during OTA, scrubs `wh_auth` / URLs /
-bodies via `aq_memzero()`, and uses a 5 s timeout with a single retry on
-transport errors or HTTP 5xx/429.
+`wh_level`, `wh_cooldown`). Shares the same centralized level mapping (`wh_level`:
+`"moderate"`, `"poor"`, or `"bad"`), percentage hysteresis (6 % CO2 / 10 % VOC),
+sustained hold timers (30 s alert / 3 min recovery), and cooldown state machine as
+Telegram alerts, serializes outbound HTTPS calls through `aq_tls_lock()`, skips
+during OTA, scrubs `wh_auth` / URLs / bodies via `aq_memzero()`, and uses a 5 s
+timeout with a single retry on transport errors or HTTP 5xx/429.
 
 - **Method & URLs:** Supports `POST` and `GET`. `wh_alert_url` is called on
   Alert (after 30 s at or above threshold, repeating every `wh_cooldown` minutes

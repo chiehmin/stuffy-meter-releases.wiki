@@ -218,7 +218,7 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
 4. On the monitor's web dashboard, go to **Settings > Telegram alerts**:
    - Turn on **Enable Telegram alerts**.
    - Paste your **Bot token** and **Chat ID**.
-   - Optionally set custom **CO₂ / VOC alert thresholds** (`0` uses your main *Bad* threshold) and **Alert cooldown** (default 60 minutes).
+   - Optionally choose **Notify when air is** (`Moderate`, `Poor`, or `Bad` — using the centralized levels in **Alerts and thresholds**) and **Alert cooldown** (default 60 minutes).
    - Optionally enable **Enable /status command** so you can send `/status` to your bot anytime to get live readings.
 5. Click **Save**, then click **Send test message** to verify delivery.
 
@@ -327,7 +327,7 @@ The official HACS integration **[ha-stuffy-meter](https://github.com/chiehmin/ha
 
 ### Home Assistant — Built-in MQTT Auto-Discovery (Alternative)
 
-Already running an MQTT broker? Open **Settings → MQTT** on your monitor's web dashboard, enter your MQTT broker address (e.g. `mqtt://192.168.1.10:1883`), username, and password, keep **Home Assistant discovery** turned on, and click **Save**. See [[MQTT & Home Assistant|MQTT-and-Home-Assistant]].
+Already running an MQTT broker? Open **Settings → Integrations → MQTT** on your monitor's web dashboard, toggle **MQTT** on, enter your MQTT broker address (e.g. `mqtt://192.168.1.10:1883`), username, and password, keep **Home Assistant discovery** turned on, and click **Save**. See [[MQTT & Home Assistant|MQTT-and-Home-Assistant]].
 
 ### Prometheus, Grafana & REST API
 

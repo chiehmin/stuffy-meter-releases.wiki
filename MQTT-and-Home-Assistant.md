@@ -20,8 +20,8 @@ If you do not already run an MQTT broker, install the official **[ha-stuffy-mete
 
 ## Option 2: Built-in MQTT Auto-Discovery (Web Dashboard)
 
-1. Open your monitor's web dashboard and go to **Settings > MQTT**.
-2. Enter your **MQTT broker URL** (e.g. `mqtt://192.168.1.10:1883`), **MQTT username**, and **MQTT password**.
+1. Open your monitor's web dashboard and go to **Settings > Integrations > MQTT**.
+2. Toggle **MQTT** on, then enter your **Broker address** (e.g. `mqtt://192.168.1.10:1883`), **Username**, and **Password**.
 3. Keep **Home Assistant discovery** turned on (default) and click **Save** — settings apply immediately without rebooting.
 4. Your Stuffy Meter appears automatically in Home Assistant under **Settings > Devices & services > MQTT** with all sensors plus **Identify** and **Reboot** buttons.
 

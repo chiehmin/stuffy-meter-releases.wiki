@@ -15,7 +15,7 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
 4. **Configure your monitor:** open your Stuffy Meter web dashboard -> **Settings > Telegram alerts**:
    - Turn on **Enable Telegram alerts**.
    - Paste your **Bot token** and **Chat ID**.
-   - Optionally customize **CO₂ alert threshold**, **VOC alert threshold** (`0` uses your main *Bad* threshold), and **Alert cooldown** (minimum minutes between repeated alerts; default `60`).
+   - Optionally choose **Notify when air is** (`Moderate`, `Poor`, or `Bad` — using your centralized levels in **Alerts and thresholds**) and **Alert cooldown** (minimum minutes between repeated alerts; default `60`).
    - Optionally turn on **Enable /status command** if you want to send `/status` in Telegram anytime to check live readings.
 5. **Save & test:** click **Save**, then click **Send test message**.
 
@@ -37,15 +37,16 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
 ## Telegram push notifications
 
 Configured through the `telegram` settings group (`tg_enabled`, `tg_url`,
-`tg_token`, `tg_chat_id`, `tg_co2_ppm`, `tg_voc`, `tg_cooldown`, `tg_cmd`).
+`tg_token`, `tg_chat_id`, `tg_level`, `tg_cooldown`, `tg_cmd`).
 When `tg_enabled` is on, the monitor sends an HTTPS `POST` to
 `<tg_url>/bot<tg_token>/sendMessage` (or directly to `tg_url` when `tg_token`
 is empty and `tg_url` includes a path for a custom webhook/proxy) whenever CO2
-or VOC stays at or above the configured threshold (`0` falls back to `co2_t3` /
-`voc_t3`) for 30 s. Repeated alerts while air quality remains bad are
-rate-limited to `tg_cooldown` minutes (default 60), and one recovery message is
-sent once readings stay below the percentage hysteresis margin (6 % CO2 capped
-at 200 ppm / 10 % VOC capped at 50) for 3 min. When
+or VOC stays at or above the centralized threshold for `tg_level` (`"moderate"` →
+`co2_t1`/`voc_t1`, `"poor"` → `co2_t2`/`voc_t2`, `"bad"` → `co2_t3`/`voc_t3`,
+default `"bad"`) for 30 s. Repeated alerts while air quality remains above the
+selected level are rate-limited to `tg_cooldown` minutes (default 60), and one
+recovery message is sent once readings stay below the percentage hysteresis
+margin (6 % CO2 capped at 200 ppm / 10 % VOC capped at 50) for 3 min. When
 `tg_cmd` is enabled (off by default to save RAM and power), the monitor
 short-polls `getUpdates` (every 15 s on USB, 30 s on battery, paused during
 OTA) and replies with the current air quality readings whenever `/status` (or
