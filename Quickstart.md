@@ -68,7 +68,7 @@ Plug the monitor into USB-C power. The start-up screen shows the firmware versio
 
 | Status bar icon | Meaning |
 | --- | --- |
-| Bolt + battery | Charging (temperature and humidity cards show amber while the charger warms the board) |
+| Bolt + battery | Charging (temperature and humidity icons and values turn amber while the charger warms the board) |
 | Green battery | Fully charged |
 | Battery + `%` | Running on backup battery (USB power lost) |
 | Red `/` over battery | No battery installed, or slide switch is OFF |
@@ -132,7 +132,7 @@ Open `http://stuffymeter-xxxxxx.local/` or the monitor's IP address directly in 
 | Tab | What you can do |
 | --- | --- |
 | **Dashboard** | Live CO₂, temperature, humidity, VOC index, dew point, air-quality rating, **Insights** (CO₂ + VOC ventilation guidance, comfort & mold risk, 7-day CO₂ & VOC summary with daily breakdown), interactive **1 hour**, **24 hours**, and **7 days** charts, and 1-click **CSV** history export |
-| **Settings** | Customize name, language, time zone, brightness, night mode, thresholds, Telegram alerts, HTTP Webhooks, MQTT, and updates |
+| **Settings** | Customize name, language, time zone, screen style & ambient background, brightness, night mode, thresholds, Telegram alerts, HTTP Webhooks, MQTT, and updates |
 | **Device** | View sensor/network health and regulatory E-Label, run sensor self-tests, and calibrate **temperature** and **CO₂** |
 | **Firmware** | Check for updates, install over Wi-Fi, or adjust the automatic nightly update window |
 | **Logs** | Live diagnostic log viewer |
@@ -155,15 +155,19 @@ Open the **Settings** tab (log in as user **`admin`** with your admin password).
 
 | Setting | What it does |
 | --- | --- |
-| **Device name** | Friendly room name (e.g. `Living Room` or `客廳`). Shown in the web dashboard, the monitor's TFT status bar, Telegram alerts, and Home Assistant. |
+| **Device name** | Friendly room name (e.g. `Living Room` or `客廳`). Shown in the web dashboard, the monitor's TFT dashboard header (default Split gauge style), Telegram alerts, and Home Assistant. |
 | **Language** | Display language (`English` or `繁體中文`) for the monitor screen, Telegram notifications, and web dashboard default. |
 | **Time zone** | Time zone string for the on-screen clock, night mode, and nightly updates (default `CST-8` for UTC+8; copy yours from the table below). |
+| **Screen style** | Choose among 3 on-device dashboard layouts: **Split gauge (default)**, **Desk buddy**, or **Live trend** *(applied live with no reboot)*. |
+| **Ambient background** | Control the status-tinted screen backdrop across all 3 styles: **Off (pure black, default)**, **Alerts only** (full crimson/violet wash when air quality is *Bad*), or **Always on** (subtle status-colored wash with pure white CO₂ digits). |
 | **Screen brightness / Dim after idle** | Adjust screen brightness (5–100 %) and optionally dim or turn off the screen after inactivity. |
 | **Night mode** | Automatically dim or turn off the screen during sleeping hours (e.g. `22` to `7` at `0 %`); pressing **MODE** wakes the screen for 30 seconds. |
 | **Auto-cycle pages** | Automatically rotate through the readings and trend chart screens every N seconds (`0` = stay on main screen). |
 | **Use Fahrenheit (°F)** | Switch temperature display between °C and °F. |
 | **CO₂ / VOC alert thresholds** | Customize when air quality changes from *Good* -> *Moderate* -> *Poor* -> *Bad* (defaults: CO₂ 800 / 1200 / 1600 ppm; VOC 150 / 250 / 400). |
 | **Battery brightness / Screen off on battery** | *(Battery edition)* Lower brightness or keep the screen off during power cuts to maximize battery runtime (pressing **MODE** wakes it for 30 s). |
+
+![Settings tab showing Display and LED options: Screen style, Ambient background, and brightness controls](img/user_guide/web-settings-display-en.png)
 
 **Common time zone strings (copy & paste into *Time zone*):**
 
@@ -203,6 +207,8 @@ The electronics and backlight warm the enclosure slightly, which the monitor com
 ## 7. Push alerts, webhooks & automatic ventilation
 
 Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold, plus recovery notifications when the air clears — directly from the monitor over Wi-Fi, with no hub or subscription required. You can also trigger local smart plugs and relays (Shelly, Tasmota, ESPHome, or Home Assistant webhooks) to turn on a fan or air purifier automatically and turn it off once the air recovers.
+
+> **How alerts & recovery trigger (Telegram & HTTP Webhook):** To prevent rapid `Alert → Recovered → Alert` spam or fan short-cycling when readings hover near your threshold, alerts fire after CO₂ or VOC stays at or above the threshold for **30 seconds**, and recovery fires after readings stay below the hysteresis margin (**6% below threshold** for CO₂, capped at 200 ppm; **10% below threshold** for VOC, capped at 50) for **3 continuous minutes**. This short delay is normal behavior — not a sensor or notification fault. For alert-only webhooks (with **Recovery URL** left empty), your **Alert cooldown** is also enforced across recovery-to-alert transitions.
 
 ### 7.1 Telegram push alerts & `/status` bot
 
@@ -247,7 +253,7 @@ Leave **Alert payload** empty on `POST` to send the default structured JSON (`ev
 
 ### 7.3 Automatic ventilation (Shelly, Tasmota & Home Assistant)
 
-Use the exact same **Settings > HTTP Webhook** card with distinct **Alert URL** (called when CO₂ or VOC breaches your threshold) and **Recovery URL** (called once air clears below the hysteresis margin — 50 ppm CO₂ / 15 VOC — so fans never flap rapidly):
+Use the exact same **Settings > HTTP Webhook** card with distinct **Alert URL** (called once CO₂ or VOC stays at or above your threshold for 30 s) and **Recovery URL** (called once air stays below the hysteresis margin — 6% below threshold for CO₂ / 10% for VOC — for 3 minutes, so fans never short-cycle):
 
 - **Shelly smart plug / relay (Gen1/Gen2 HTTP):**
   - **HTTP method:** `GET`
@@ -330,6 +336,17 @@ Live JSON readings (`/api/status`), history (`/api/history`), and Prometheus met
 ## 10. Button, LED & screen guide
 
 ![On-device TFT screens: Main Dashboard, 24 h Trend Chart, and Device Info](img/user_guide/tft-screens-en.png)
+
+### Dashboard styles & ambient background
+
+Customize the main TFT dashboard anytime under **Settings > Display and LED** *(changes apply live without rebooting)*:
+
+![Three selectable on-device dashboard styles: Split gauge (default), Desk buddy, and Live 1h trend](img/user_guide/tft-styles-en.png)
+
+- **Split gauge (default):** oversized Bold CO₂ readout, custom room name, and a 4-segment spectrum bar with a live position marker on the left; temperature (thermometer icon), relative humidity (droplet icon), and VOC index (Stuffy Meter 3-line wind logo) aligned cleanly in two columns on the right.
+- **Desk buddy:** 260° rounded arc gauge with an expressive face showing air quality at a glance (smiling for *Good*, calm for *Moderate*, uneasy for *Poor*, `X X` for *Bad*, and `> <` for high VOC) on the left; CO₂, temperature, humidity, and a VOC bar on the right.
+- **Live trend:** Bold CO₂ readout with a 15-minute trend arrow (`▲` rising / `▼` falling / `→` steady) and aligned climate/VOC stack on top, paired with a live **1-hour CO₂ sparkline** at the bottom so you see rising or clearing trends without pressing a button.
+- **Ambient background (works with all 3 styles):** defaults to **Off (pure black)** for maximum contrast and low night glow (highlighting *Bad* air with a crisp non-occluding red perimeter frame). Switch to **Alerts only** for a full crimson/violet wash only during *Bad* air alerts, or **Always on** for an always-active status-tinted backdrop with pure white CO₂ digits.
 
 ### Buttons
 

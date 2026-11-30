@@ -66,7 +66,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.3.3_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.4.1_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -122,7 +122,7 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | GET | `/api/config` | admin | aq_web | all settings (secrets masked) |
 | GET | `/api/config/schema` | public | aq_web | settings schema (type, range, default, help, group) |
 | POST | `/api/config` | admin | aq_web | partial update `{"bl_bright": 40}` |
-| PUT | `/api/device-name-glyph` | admin | aq_web | raw `AQG1` alpha bitmap (`application/octet-stream`, <= 972 bytes) for displaying `device_name` on the TFT status bar |
+| PUT | `/api/device-name-glyph` | admin | aq_web | raw `AQG1` alpha bitmap (`application/octet-stream`, <= 972 bytes) for displaying `device_name` on the TFT dashboard header (default Split gauge style) |
 | DELETE | `/api/device-name-glyph` | admin | aq_web | clear any stored `device_name` glyph bitmap |
 | GET | `/api/wifi/scan` | setup | aq_web | `{"networks":[{"ssid","rssi","channel","secure"}]}`, strongest first; `501` without Wi-Fi (QEMU) |
 | POST | `/api/wifi` | setup | aq_web | `{"ssid","password"}` - store and connect; optional `"admin_pass"`, `"lang"`, `"tz"`, `"device_name"`, `"telemetry"` (see above) |
@@ -294,12 +294,12 @@ inactive slot. Replies:
 ### OTA manifest (setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.3.3", "url": "hw3.2/stuffymeter-2.3.3.bin",
+{"project": "stuffymeter", "version": "2.4.1", "url": "hw3.2/stuffymeter-2.4.1.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.3.3", "url": "hw3.2/stuffymeter-2.3.3.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.4.1", "url": "hw3.2/stuffymeter-2.4.1.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.3.3", "url": "hw4.1/stuffymeter_hw4-2.3.3.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.4.1", "url": "hw4.1/stuffymeter_hw4-2.4.1.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
@@ -331,16 +331,21 @@ check it when present.
 
 Configured through the `webhook` settings group (`wh_enabled`, `wh_method`,
 `wh_alert_url`, `wh_alert_body`, `wh_clear_url`, `wh_clear_body`, `wh_auth`,
-`wh_co2_ppm`, `wh_voc`, `wh_cooldown`). Shares the same hysteresis (50 ppm CO2 /
-15 VOC index) and cooldown state machine as Telegram alerts, serializes outbound
+`wh_co2_ppm`, `wh_voc`, `wh_cooldown`). Shares the same percentage hysteresis
+(6 % CO2 / 10 % VOC), sustained hold timers (30 s alert / 3 min recovery), and
+cooldown state machine as Telegram alerts, serializes outbound
 HTTPS calls through `aq_tls_lock()`, skips during OTA, scrubs `wh_auth` / URLs /
 bodies via `aq_memzero()`, and uses a 5 s timeout with a single retry on
 transport errors or HTTP 5xx/429.
 
 - **Method & URLs:** Supports `POST` and `GET`. `wh_alert_url` is called on
-  Alert (and repeats every `wh_cooldown` minutes while bad); `wh_clear_url` (if
-  set) is called once on Recovery. URLs support `{event}`, `{device_id}`,
-  `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}` placeholders.
+  Alert (after 30 s at or above threshold, repeating every `wh_cooldown` minutes
+  while bad); `wh_clear_url` (if set) is called once on Recovery (after 3 min
+  below the 6 % CO2 / 10 % VOC hysteresis margin). If `wh_clear_url` is left
+  empty (alert-only mode), recovery calls are skipped and `wh_cooldown` is still
+  enforced across recovery-to-alert transitions so brief dips cannot bypass the
+  cooldown. URLs support `{event}`, `{device_id}`, `{level}`, `{co2}`, `{voc}`,
+  `{temp}`, `{rh}` placeholders.
 - **POST payload templates (`wh_alert_body`, `wh_clear_body`):** Empty sends the
   default structured JSON (`event`, `device`, `device_id`, `level`, `co2_ppm`,
   `voc_index`, `temperature_c`, `humidity_rh`, optional `co2_thresh`/`voc_thresh`
