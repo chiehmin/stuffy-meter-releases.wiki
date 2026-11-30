@@ -331,16 +331,21 @@ check it when present.
 
 Configured through the `webhook` settings group (`wh_enabled`, `wh_method`,
 `wh_alert_url`, `wh_alert_body`, `wh_clear_url`, `wh_clear_body`, `wh_auth`,
-`wh_co2_ppm`, `wh_voc`, `wh_cooldown`). Shares the same hysteresis (50 ppm CO2 /
-15 VOC index) and cooldown state machine as Telegram alerts, serializes outbound
+`wh_co2_ppm`, `wh_voc`, `wh_cooldown`). Shares the same percentage hysteresis
+(6 % CO2 / 10 % VOC), sustained hold timers (30 s alert / 3 min recovery), and
+cooldown state machine as Telegram alerts, serializes outbound
 HTTPS calls through `aq_tls_lock()`, skips during OTA, scrubs `wh_auth` / URLs /
 bodies via `aq_memzero()`, and uses a 5 s timeout with a single retry on
 transport errors or HTTP 5xx/429.
 
 - **Method & URLs:** Supports `POST` and `GET`. `wh_alert_url` is called on
-  Alert (and repeats every `wh_cooldown` minutes while bad); `wh_clear_url` (if
-  set) is called once on Recovery. URLs support `{event}`, `{device_id}`,
-  `{level}`, `{co2}`, `{voc}`, `{temp}`, `{rh}` placeholders.
+  Alert (after 30 s at or above threshold, repeating every `wh_cooldown` minutes
+  while bad); `wh_clear_url` (if set) is called once on Recovery (after 3 min
+  below the 6 % CO2 / 10 % VOC hysteresis margin). If `wh_clear_url` is left
+  empty (alert-only mode), recovery calls are skipped and `wh_cooldown` is still
+  enforced across recovery-to-alert transitions so brief dips cannot bypass the
+  cooldown. URLs support `{event}`, `{device_id}`, `{level}`, `{co2}`, `{voc}`,
+  `{temp}`, `{rh}` placeholders.
 - **POST payload templates (`wh_alert_body`, `wh_clear_body`):** Empty sends the
   default structured JSON (`event`, `device`, `device_id`, `level`, `co2_ppm`,
   `voc_index`, `temperature_c`, `humidity_rh`, optional `co2_thresh`/`voc_thresh`

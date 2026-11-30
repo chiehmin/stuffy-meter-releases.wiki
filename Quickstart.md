@@ -204,6 +204,8 @@ The electronics and backlight warm the enclosure slightly, which the monitor com
 
 Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold, plus recovery notifications when the air clears — directly from the monitor over Wi-Fi, with no hub or subscription required. You can also trigger local smart plugs and relays (Shelly, Tasmota, ESPHome, or Home Assistant webhooks) to turn on a fan or air purifier automatically and turn it off once the air recovers.
 
+> **How alerts & recovery trigger (Telegram & HTTP Webhook):** To prevent rapid `Alert → Recovered → Alert` spam or fan short-cycling when readings hover near your threshold, alerts fire after CO₂ or VOC stays at or above the threshold for **30 seconds**, and recovery fires after readings stay below the hysteresis margin (**6% below threshold** for CO₂, capped at 200 ppm; **10% below threshold** for VOC, capped at 50) for **3 continuous minutes**. This short delay is normal behavior — not a sensor or notification fault. For alert-only webhooks (with **Recovery URL** left empty), your **Alert cooldown** is also enforced across recovery-to-alert transitions.
+
 ### 7.1 Telegram push alerts & `/status` bot
 
 1. Open Telegram, message **`@BotFather`**, send `/newbot`, follow the prompts, and copy your **Bot token** (looks like `123456789:AAH...`).
@@ -247,7 +249,7 @@ Leave **Alert payload** empty on `POST` to send the default structured JSON (`ev
 
 ### 7.3 Automatic ventilation (Shelly, Tasmota & Home Assistant)
 
-Use the exact same **Settings > HTTP Webhook** card with distinct **Alert URL** (called when CO₂ or VOC breaches your threshold) and **Recovery URL** (called once air clears below the hysteresis margin — 50 ppm CO₂ / 15 VOC — so fans never flap rapidly):
+Use the exact same **Settings > HTTP Webhook** card with distinct **Alert URL** (called once CO₂ or VOC stays at or above your threshold for 30 s) and **Recovery URL** (called once air stays below the hysteresis margin — 6% below threshold for CO₂ / 10% for VOC — for 3 minutes, so fans never short-cycle):
 
 - **Shelly smart plug / relay (Gen1/Gen2 HTTP):**
   - **HTTP method:** `GET`
