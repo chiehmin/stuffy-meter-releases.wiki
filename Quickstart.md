@@ -60,9 +60,9 @@ Plug the monitor into USB-C power. The start-up screen shows the firmware versio
 *(Skip this section if you have the USB edition.)*
 
 1. Slide the power switch on the right side to **OFF** and unplug USB-C.
-2. Gently pry the lid straight up using the notch under the USB-C port on the left and the notch on the right side *(lift straight up — do not tilt toward the front display)*.
+2. Gently lift the top lid straight off using the fingernail pry notches along the upper seam on the left and right sides *(the four walls and screen stay seated in the base)*.
 3. Insert the 18650 cell with **`+` facing right** (toward the slide switch; **double-check polarity** and never insert the cell backwards).
-4. Lower the lid straight down until it clicks all around, slide the switch to **BAT ON**, and plug USB-C back in.
+4. Lower the top lid straight down until it clicks all around, slide the switch to **BAT ON**, and plug USB-C back in.
 
 ![Battery edition status icons: charging, full, and on battery](img/user_guide/tft-battery-strip.png)
 
