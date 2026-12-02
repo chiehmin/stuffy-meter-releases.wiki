@@ -66,7 +66,7 @@ curl -s -u admin:<password> -H 'Content-Type: application/json' \
 
 # Upload a board image directly (board 3.2: USB edition, board 4.1: Battery edition)
 curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
-     --data-binary @stuffy_meter_fw2.4.7_board4.1.bin "$HOST/api/ota"
+     --data-binary @stuffy_meter_fw2.5.0_board4.1.bin "$HOST/api/ota"
 ```
 
 ## REST API (port 80)
@@ -117,7 +117,8 @@ curl -u admin:<password> -H 'Content-Type: application/octet-stream' \
 | GET | `/` | public | aq_web | dashboard (gzipped single page app) |
 | GET | `/manifest.webmanifest`, `/sw.js`, `/icon.svg`, `/apple-touch-icon.png`, `/icon-192.png`, `/icon-512.png` | public | aq_web | PWA manifest, shell service worker and app icons |
 | GET | `/api/status` | public | aq_web | full status, see below |
-| GET | `/api/history` | public | aq_web | 1-minute history, see below |
+| GET | `/api/history` | public | aq_web | 1-minute / 7-day history (plus battery columns on board 4.x), see below |
+| GET | `/api/power/history` | public | aq_web | battery endurance history + active/last discharge run summary (board 4.x), see below |
 | GET | `/metrics` | public | aq_web | Prometheus text format |
 | GET | `/api/config` | admin | aq_web | all settings (secrets masked) |
 | GET | `/api/config/schema` | public | aq_web | settings schema (type, range, default, help, group) |
@@ -186,7 +187,8 @@ such as `/favicon.ico`).
                "temp_f": false},
   "power":    {"state": "battery", "usb": false, "on_battery": true, "battery_present": true,
                "battery_v": 3.86, "battery_pct": 63, "charging": false, "low": false,
-               "battery_s": 1520, "power_losses": 1}
+               "battery_s": 1520, "power_losses": 1, "run_s": 1520,
+               "last_run_s": 216000, "last_run_reason": "cutoff"}
 }
 ```
 
@@ -206,6 +208,8 @@ Enums: sensor `state` `unknown|absent|starting|ok|error|simulated`; network
 | `usb`, `on_battery`, `battery_present`, `charging`, `low` | booleans; `low` = on battery at 10 % or less |
 | `battery_v`, `battery_pct` | cell voltage and an estimate of the charge from it (0 without a cell) |
 | `battery_s`, `power_losses` | seconds on battery and USB -> battery switches since boot |
+| `run_s` | duration in seconds of the current uninterrupted battery discharge run (`0` while on USB) |
+| `last_run_s`, `last_run_reason` | duration and end reason (`cutoff`, `usb_reconnected`, `reboot`) of the most recent completed battery run (>= 5 min; persisted in NVS across low-battery cutoff and USB reconnect; omitted until a run completes) |
 
 The charger is not wired to the MCU, so `charging` is inferred: USB present
 and the cell below 4.00 V (the BQ25170 recharges at 4.00 V). After a power cut
@@ -229,8 +233,42 @@ Columns, oldest first, `null` = no data:
  "humidity_rh": [51.2, 51.0, null], "voc_index": [104, 101, null]}
 ```
 
+On board 4.x, three additional time-aligned columns are appended: `battery_v`
+(volts, 5 mV flash resolution), `battery_pct` (0..100), and `power_state`
+(`battery|full|charging|no_battery|unplug|plug|cutoff`, or `null` for legacy
+points).
+
 `end` is the unix time at the end of the newest point (`null` if the clock is
 not set; then the newest point ends "now").
+
+### `GET /api/power/history?minutes=10080&step=15`
+
+Battery endurance history and run summaries for multi-device comparison and
+dashboard graphing (same `minutes` and `step` validation as `/api/history`,
+defaulting to 7 days / 15-minute step). On board 3.2 (USB edition), returns
+`{"supported": false}`. On board 4.x:
+
+```json
+{"supported": true,
+ "device": {"id": "a1b2c3", "name": "Master Bedroom", "board": "4.1", "fw_version": "..."},
+ "current": {"state": "battery", "usb": false, "on_battery": true, "battery_present": true,
+             "charging": false, "low": false, "battery_mv": 3860, "battery_v": 3.86, "battery_pct": 63},
+ "current_run": {"active": true, "start_ts": 1793880000, "end_ts": 1793959200,
+                 "duration_s": 79200, "start_v": 4.09, "end_v": 3.86,
+                 "start_pct": 99, "end_pct": 63, "end_reason": "active"},
+ "last_run": {"active": false, "start_ts": 1793600000, "end_ts": 1793816000,
+              "duration_s": 216000, "start_v": 4.09, "end_v": 3.3,
+              "start_pct": 99, "end_pct": 0, "end_reason": "cutoff"},
+ "step_s": 900, "end": 1793959200, "count": 672,
+ "battery_v": [4.09, 4.08, 3.86], "battery_pct": [99, 97, 63],
+ "power_state": ["unplug", "battery", "battery"]}
+```
+
+Before entering low-battery deep sleep at 3.30 V, the firmware records a
+`cutoff` marker, flushes pending Tier 1/Tier 2 history sectors synchronously to
+flash, and commits `last_run` to NVS so the completed endurance run survives
+power loss and USB reconnection. `DELETE /api/history` clears both the flash
+history log and the saved NVS battery run summary.
 
 ### `GET /api/ota`
 
@@ -294,12 +332,12 @@ inactive slot. Replies:
 ### OTA manifest (setting `ota_url`)
 
 ```json
-{"project": "stuffymeter", "version": "2.4.7", "url": "hw3.2/stuffymeter-2.4.7.bin",
+{"project": "stuffymeter", "version": "2.5.0", "url": "hw3.2/stuffymeter-2.5.0.bin",
  "sha256": "<64 hex>", "size": 1234567, "idf": "v5.5.6", "date": "2026-11-14",
  "images": [
-   {"board": "3.2", "project": "stuffymeter", "version": "2.4.7", "url": "hw3.2/stuffymeter-2.4.7.bin",
+   {"board": "3.2", "project": "stuffymeter", "version": "2.5.0", "url": "hw3.2/stuffymeter-2.5.0.bin",
     "sha256": "<64 hex>", "size": 1234567},
-   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.4.7", "url": "hw4.1/stuffymeter_hw4-2.4.7.bin",
+   {"board": "4.1", "project": "stuffymeter_hw4", "version": "2.5.0", "url": "hw4.1/stuffymeter_hw4-2.5.0.bin",
     "sha256": "<64 hex>", "size": 1254551}]}
 ```
 
