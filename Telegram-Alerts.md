@@ -34,6 +34,13 @@ Receive instant air-quality push alerts and recovery messages on your phone dire
 
 > **Why didn't an alert or recovery fire immediately?** This delay is intentional anti-flapping behavior (not a sensor or notification fault): brief dips or spikes around the threshold will not trigger repeated `Alert → Recovered → Alert` notifications.
 
+## Using Multiple Monitors
+
+- **Push alerts can share one bot:** Multiple Stuffy Meters can safely use the same **Bot token** and **Chat ID** to send air-quality alerts and recovery messages (`sendMessage` is stateless, and each card shows the room name in its header).
+- **`/status` polling is one device per bot token:** The Telegram Bot API only allows a single active `getUpdates` poller per bot token (and rejects `getUpdates` if a webhook is configured on that bot). If two monitors share a bot token with **Enable /status command** turned on, Telegram returns `HTTP 409 Conflict` and replies will be missed as the devices advance the same update offset.
+  - **Alerts only (simplest):** Share one bot token across all rooms and leave **Enable /status command** off (or enabled on just one primary monitor).
+  - **`/status` on every room:** Create one bot per monitor in **`@BotFather`**, add all of them to the same family group chat, and use that shared group Chat ID on every monitor. Sending `/status` once in the group lets each room reply with its own readings without conflicts.
+
 ## Telegram push notifications
 
 Configured through the `telegram` settings group (`tg_enabled`, `tg_url`,
@@ -50,7 +57,12 @@ margin (6 % CO2 capped at 200 ppm / 10 % VOC capped at 50) for 3 min. When
 `tg_cmd` is enabled (off by default to save RAM and power), the monitor
 short-polls `getUpdates` (every 15 s on USB, 30 s on battery, paused during
 OTA) and replies with the current air quality readings whenever `/status` (or
-`/status@<bot>`) is received from `tg_chat_id`. Use `POST /api/telegram/test`
+`/status@<bot>`) is received from `tg_chat_id`. Multiple monitors can share the
+same `tg_token` and `tg_chat_id` for outbound `sendMessage` alerts, but the
+Telegram Bot API only allows one active `getUpdates` poller per bot token (and
+rejects `getUpdates` while a webhook is set), so enable `tg_cmd` on at most one
+device per bot token — or create one bot token per device and add all bots to a
+shared group chat. Use `POST /api/telegram/test`
 (admin) to verify delivery; it returns `200 {"ok":true}`, `400` if
 `tg_url`/`tg_token`/`tg_chat_id` is missing, `409` if another send or OTA is
 running, or `502`/`503` with the Telegram error description on delivery

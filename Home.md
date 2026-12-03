@@ -2,7 +2,7 @@
 
 > **Languages:** **English** | [[繁體中文|首頁]]
 
-Welcome to the **Stuffy Meter** user guide (firmware **v2.5.2**).
+Welcome to the **Stuffy Meter** user guide (firmware **v2.5.3**).
 
 ## Quickstart — Set Up Your Device
 

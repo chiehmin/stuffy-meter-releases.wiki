@@ -222,6 +222,8 @@ Receive instant phone notifications whenever CO₂ or VOC exceeds your threshold
    - Optionally enable **Enable /status command** so you can send `/status` to your bot anytime to get live readings.
 5. Click **Save**, then click **Send test message** to verify delivery.
 
+> **Multiple monitors:** You can safely share **one Bot token and Chat ID** across multiple Stuffy Meters for push alerts (every alert includes the room name). However, Telegram only allows **one** device per Bot token to poll **`/status`** commands at a time — enabling it on multiple monitors with the same token causes conflicts (`HTTP 409`) and missed replies. If you want `/status` on every monitor, create one bot per room in **`@BotFather`** and add all of them to the same family group chat.
+
 > **Tip (Bot avatar):** Want your Telegram bot to display the Stuffy Meter logo? Download [`stuffy_meter_icon_512.png`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon_512.png) (vector [`stuffy_meter_icon.svg`](https://github.com/chiehmin/stuffy-meter-releases/releases/latest/download/stuffy_meter_icon.svg) also available), then send `/setuserpic` to **`@BotFather`** and upload it.
 
 **Settings:**
