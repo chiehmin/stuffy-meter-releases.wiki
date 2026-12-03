@@ -2,7 +2,7 @@
 
 > **Languages:** **English** | [[繁體中文|首頁]]
 
-Welcome to the **Stuffy Meter** user guide (firmware **v2.5.1**).
+Welcome to the **Stuffy Meter** user guide (firmware **v2.5.2**).
 
 ## Quickstart — Set Up Your Device
 
@@ -36,4 +36,4 @@ Stuffy Meter is a Wi-Fi air-quality monitor measuring **CO₂, temperature, rela
 
 ## Downloads
 
-Most monitors update automatically over Wi-Fi. Need to flash or recover a monitor over USB-C directly from Chrome or Edge? Use the **[USB-C Web Flasher & Provisioning Tool](https://cmwang.dev/stuffy-meter/flash/)**. Firmware update images (`.bin`), 3D-printable case files (`.stl`), the Prometheus + Grafana Docker stack (`stuffy_meter_monitoring_v2.0.4.tar.gz`), and Stuffy Meter brand icons (`stuffy_meter_icon_512.png`, `stuffy_meter_icon.svg`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).
+Most monitors update automatically over Wi-Fi. Need to flash or recover a monitor over USB-C directly from Chrome or Edge? Use the **[USB-C Web Flasher & Provisioning Tool](https://cmwang.dev/stuffy-meter/flash/)**. Firmware update images (`.bin`), 3D-printable enclosures (`stuffy_meter_enclosures.zip` or browse by folder under [`enclosures/`](https://github.com/chiehmin/stuffy-meter-releases/tree/main/enclosures)), the Prometheus + Grafana Docker stack (`stuffy_meter_monitoring_v2.0.4.tar.gz`), and Stuffy Meter brand icons (`stuffy_meter_icon_512.png`, `stuffy_meter_icon.svg`) are published on [GitHub Releases](https://github.com/chiehmin/stuffy-meter-releases/releases/latest).
